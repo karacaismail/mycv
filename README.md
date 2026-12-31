@@ -8,7 +8,8 @@ Sayfa düz HTML ve tek CSS dosyasıdır. Derleme adımı ve bağımlılık yoktu
 
 - `index.html`: Türkçe sayfa.
 - `en/index.html`: İngilizce sayfa.
-- `styles.css`: Ekran ve baskı stilleri. Değerler `:root` içindeki tokenlardan gelir. Tek istisna `@page` kenar boşluğudur, çünkü o kural CSS değişkeni okumaz.
+- `styles.css`: Ekran ve baskı stilleri. Değerler `:root` içindeki tokenlardan gelir. İki istisna vardır: `@page` kenar boşluğu ve medya sorgusu eşikleri. Bu iki kural CSS değişkeni okumaz.
+- `cv.js`: E-posta adresini kopyalama düğmesi. Betik çalışmazsa düğme gizli kalır ve sayfa eksiksiz okunur.
 - `fonts/`: Outfit yazı tipi dosyaları ve lisansı (SIL OFL 1.1).
 - `ismail-karaca-cv-tr.pdf`, `ismail-karaca-cv-en.pdf`: Sayfanın baskı stilinden üretilen PDF dosyaları.
 - `scripts/pdf-uret.mjs`: PDF dosyalarını üretir.
@@ -32,3 +33,11 @@ Betik Playwright ile Chromium ve WebKit'te çalışır. Yeni paket kurmaz. Playw
 - Ekran görüntüsü için `GORUNTU_DIZINI` değişkenine bir dizin yazın.
 
 Betik hata bulursa kalan denetimleri listeler ve 1 koduyla çıkar.
+
+## Yerleşim
+
+- Dar ekranda bölüm adı içeriğin üstündedir. 62 rem ve üstünde bölüm adı solda, içerik sağdadır.
+- İş deneyiminde tarih 40 rem ve üstünde kurum satırının sağındadır. Dar ekranda kurumun altına iner.
+- Eşikler rem ile yazılıdır. Yazı büyüyünce sayfa dar düzene döner.
+- PDF aynı düzeni A4 için kullanır. Bölüm adı solda dar bir sütundadır. Bir görev ve bir madde sayfa sonunda bölünmez.
+- PDF en çok 2 sayfadır. Metin eklerseniz `node scripts/pdf-uret.mjs` ve `node tests/check.mjs` komutlarını yeniden çalıştırın.

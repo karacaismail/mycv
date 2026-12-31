@@ -1,0 +1,38 @@
+/* Özgeçmiş sayfasının küçük davranışları. Betik çalışmazsa sayfa eksiksiz okunur. */
+(function () {
+  'use strict';
+
+  /* E-posta adresini panoya kopyalar. Pano yoksa düğme gizli kalır. */
+  var dugme = document.querySelector('button[data-kopya]');
+  var durum = document.getElementById('kopya-durum');
+  if (!dugme || !durum || !navigator.clipboard || !navigator.clipboard.writeText) return;
+
+  var GORUNME_SURESI = 4000;
+  var sayac = 0;
+
+  function bildir(sonuc) {
+    dugme.setAttribute('data-durum', sonuc);
+    /* Hata iletisi gören kullanıcıya da açılır. Başarı düğmenin üstünde zaten yazar. */
+    durum.classList.toggle('gizli', sonuc !== 'hata');
+    /* Aynı ileti art arda gelirse ekran okuyucu yine okusun diye bölge önce boşaltılır. */
+    durum.textContent = '';
+    requestAnimationFrame(function () {
+      durum.textContent = dugme.getAttribute('data-ileti-' + sonuc) || '';
+    });
+    clearTimeout(sayac);
+    sayac = setTimeout(function () {
+      dugme.removeAttribute('data-durum');
+      durum.textContent = '';
+      durum.classList.add('gizli');
+    }, GORUNME_SURESI);
+  }
+
+  dugme.addEventListener('click', function () {
+    navigator.clipboard.writeText(dugme.getAttribute('data-kopya')).then(
+      function () { bildir('tamam'); },
+      function () { bildir('hata'); }
+    );
+  });
+
+  dugme.hidden = false;
+})();
