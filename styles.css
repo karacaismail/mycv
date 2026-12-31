@@ -23,12 +23,18 @@
 :root {
   /* Renk */
   --renk-kagit: #f8f5ee;
+  --renk-yuzey: #eee9dc;
+  --renk-yuzey-ustunde: #e4decd;
+  --renk-yuzey-basili: #d9d2be;
   --renk-murekkep: #16223f;
   --renk-ikincil: #4a546b;
   --renk-vurgu: #9c4319;
   --renk-cizgi: #d8d2c3;
+  --renk-isaret: #7c8294;
+  --renk-secim: #e9d9c6;
   --renk-baglanti: var(--renk-murekkep);
-  --renk-baglanti-cizgi: var(--renk-vurgu);
+  --renk-baglanti-cizgi: var(--renk-isaret);
+  --renk-baglanti-cizgi-gizli: transparent;
   --renk-baglanti-ustunde: var(--renk-vurgu);
   --renk-baglanti-basili: #6f2d0e;
   --renk-odak: var(--renk-vurgu);
@@ -41,41 +47,59 @@
   /* Yazı */
   --yazi-aile: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
   --yazi-kucuk: 0.9375rem;
+  --yazi-iletisim: 1rem;
   --yazi-govde: 1.0625rem;
-  --yazi-unvan: 1.25rem;
-  --yazi-gorev: 1.25rem;
-  --yazi-bolum: 1.625rem;
-  --yazi-ad: clamp(2.75rem, 1.9rem + 4.2vw, 4.5rem);
+  --yazi-unvan: 1.3125rem;
+  --yazi-unvan-alan: 1.125rem;
+  --yazi-gorev: 1.1875rem;
+  --yazi-sayi: 1.3125rem;
+  --yazi-bolum: 1.375rem;
+  --yazi-bolum-etiket: 1.0625rem;
+  --yazi-ad: clamp(2.75rem, 1.9rem + 4.2vw, 4.25rem);
   --agirlik-normal: 400;
   --agirlik-orta: 500;
   --agirlik-kalin: 600;
   --satir-govde: 1.6;
-  --satir-baslik: 1.15;
-  --harf-ad: -0.02em;
-  --harf-baski: 0;
+  --satir-baslik: 1.2;
   --satir-ad: 1.05;
   --satir-unvan: 1.35;
   --satir-gorev: 1.3;
+  --satir-sayi: 1.2;
+  --harf-ad: -0.02em;
+  --harf-baski: 0;
+  --sozcuk-baski: 0.08em;
 
   /* Boşluk */
-  --bosluk-liste-girinti: 1.15em;
-  --bosluk-baski-iletisim: 14pt;
-  --bosluk-baski-etiket: 4pt;
-  --olcu-deger-taban: 10rem;
-  --sure-azaltilmis: 0.01ms;
   --bosluk-1: 0.25rem;
   --bosluk-2: 0.5rem;
   --bosluk-3: 0.75rem;
   --bosluk-4: 1rem;
   --bosluk-5: 1.5rem;
   --bosluk-6: 2rem;
-  --bosluk-7: 3rem;
-  --bosluk-8: 4.5rem;
+  --bosluk-7: 2.5rem;
+  --bosluk-8: 4rem;
   --bosluk-kenar: min(1.5rem, 5vw);
-  --bosluk-bolum: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
-  --olcu-sutun: 44rem;
+  --bosluk-bolum: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --bosluk-satir: var(--bosluk-5);
+  --bosluk-sutun: 2.5rem;
+  --bosluk-liste-girinti: 1.15em;
+  --bosluk-dugme-yatay: var(--bosluk-4);
+  --bosluk-ic-baglanti: var(--bosluk-2);
+  --bosluk-yuz-dikey: 0.125rem;
+  --bosluk-yuz-yatay: 0.625rem;
+
+  /* Ölçü */
+  --olcu-etiket-sutun: 10rem;
+  --olcu-icerik: 47rem;
+  --olcu-satir: 40rem;
   --olcu-hedef: 2.75rem;
-  --olcu-etiket: 5.75rem;
+  --olcu-iletisim-etiket: 4.5rem;
+  --olcu-iletisim-deger: 10rem;
+  --olcu-anahtar: 7.5rem;
+  --olcu-simge: 1em;
+  --olcu-yapiskan-ust: var(--bosluk-5);
+  --kayma-ok: 0.125rem;
+  --kayma-basili: 0.0625rem;
 
   /* Köşe, kenarlık, odak */
   --kose-dugme: 0.375rem;
@@ -83,10 +107,12 @@
   --cizgi-baglanti: 1px;
   --cizgi-ustunde: 2px;
   --cizgi-odak: 3px;
+  --cizgi-simge: 1.5px;
   --cizgi-aralik: 0.3em;
 
   /* Hareket */
   --sure-kisa: 160ms;
+  --sure-azaltilmis: 0.01ms;
   --gecikme: 0ms;
   --egri: cubic-bezier(0.65, 0, 0.35, 1);
 }
@@ -115,6 +141,11 @@ body {
   font-variant-numeric: lining-nums;
 }
 
+::selection {
+  background: var(--renk-secim);
+  color: var(--renk-murekkep);
+}
+
 h1,
 h2,
 h3,
@@ -129,14 +160,23 @@ ul {
   padding: 0;
 }
 
+ul[role="list"] {
+  list-style: none;
+}
+
 strong,
 dt {
   font-weight: var(--agirlik-kalin);
 }
 
+/* Betik çalışmadan önce gizli duran öğe görünmez. */
+[hidden] {
+  display: none !important;
+}
+
 .sarmal {
   width: 100%;
-  max-width: calc(var(--olcu-sutun) + 2 * var(--bosluk-kenar));
+  max-width: calc(var(--olcu-icerik) + 2 * var(--bosluk-kenar));
   margin-inline: auto;
   padding-inline: var(--bosluk-kenar);
 }
@@ -157,7 +197,7 @@ a {
   text-decoration-thickness: var(--cizgi-baglanti);
   text-decoration-color: var(--renk-baglanti-cizgi);
   text-underline-offset: var(--cizgi-aralik);
-  transition-property: color, background-color;
+  transition-property: color, background-color, text-decoration-color;
   transition-duration: var(--sure-kisa);
   transition-timing-function: var(--egri);
   transition-delay: var(--gecikme);
@@ -165,22 +205,27 @@ a {
 
 a:hover {
   color: var(--renk-baglanti-ustunde);
+  text-decoration-color: var(--renk-baglanti-ustunde);
   text-decoration-thickness: var(--cizgi-ustunde);
 }
 
 a:active {
   color: var(--renk-baglanti-basili);
+  text-decoration-color: var(--renk-baglanti-basili);
 }
 
 /* Odak göstergesi çevreyi sarmaz. Metnin altına kalın çizgi çizer.
    Klavye modu Tab ile açılır. Betik çalışmıyorsa :focus-visible tek başına yeter. */
 a:focus-visible,
+button:focus-visible,
 main:focus-visible {
   outline: none;
 }
 
 [data-klavye] a:focus-visible,
-html:not([data-js]) a:focus-visible {
+html:not([data-js]) a:focus-visible,
+[data-klavye] .kopya:focus-visible .kopya-yuz > span,
+html:not([data-js]) .kopya:focus-visible .kopya-yuz > span {
   text-decoration-line: underline;
   text-decoration-thickness: var(--cizgi-odak);
   text-decoration-color: var(--renk-odak);
@@ -198,6 +243,8 @@ html:not([data-js]) main:focus-visible {
 @media (forced-colors: active) {
   [data-klavye] a:focus-visible,
   html:not([data-js]) a:focus-visible,
+  [data-klavye] button:focus-visible,
+  html:not([data-js]) button:focus-visible,
   [data-klavye] main:focus-visible,
   html:not([data-js]) main:focus-visible {
     outline: 2px solid CanvasText;
@@ -249,7 +296,8 @@ html:not([data-js]) main:focus-visible {
 }
 
 .dugme {
-  padding-inline: var(--bosluk-5);
+  gap: var(--bosluk-2);
+  padding-inline: var(--bosluk-dugme-yatay);
   border-radius: var(--kose-dugme);
   background-color: var(--renk-dugme-zemin);
   color: var(--renk-dugme-yazi);
@@ -271,9 +319,37 @@ html:not([data-js]) .dugme:focus-visible {
   text-decoration-color: var(--renk-dugme-odak);
 }
 
-/* ---------- Kimlik ve iletişim ---------- */
-.kimlik {
-  padding-block: var(--bosluk-6) var(--bosluk-bolum);
+/* İndirme oku. Üzerine gelince ve odakta ok tepsiye doğru iner. Kutu boyutu değişmez. */
+.dugme-simge {
+  flex: none;
+  width: var(--olcu-simge);
+  height: var(--olcu-simge);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--cizgi-simge);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dugme-ok {
+  transition-property: transform;
+  transition-duration: var(--sure-kisa);
+  transition-timing-function: var(--egri);
+  transition-delay: var(--gecikme);
+}
+
+.dugme:hover .dugme-ok,
+.dugme:focus-visible .dugme-ok {
+  transform: translateY(var(--kayma-ok));
+}
+
+.dugme:active .dugme-ok {
+  transform: translateY(var(--kayma-basili));
+}
+
+/* ---------- Kimlik ---------- */
+.kimlik-ad {
+  padding-block: var(--bosluk-5) var(--bosluk-bolum);
 }
 
 h1 {
@@ -285,7 +361,6 @@ h1 {
 
 .unvan {
   margin-top: var(--bosluk-4);
-  font-size: var(--yazi-unvan);
   line-height: var(--satir-unvan);
 }
 
@@ -294,7 +369,12 @@ h1 {
 }
 
 .unvan-rol {
+  font-size: var(--yazi-unvan);
   font-weight: var(--agirlik-kalin);
+}
+
+.unvan-alan {
+  font-size: var(--yazi-unvan-alan);
 }
 
 .unvan-alan,
@@ -303,32 +383,70 @@ h1 {
 }
 
 .konum {
-  margin-top: var(--bosluk-2);
+  margin-top: var(--bosluk-1);
 }
 
+/* ---------- Bölüm: dar ekranda başlık üstte, geniş ekranda solda ---------- */
+.bolum {
+  padding-block: var(--bosluk-bolum);
+  border-top: var(--kenar-ince) solid var(--renk-cizgi);
+}
+
+.bolum-satir,
+.bolum-iletisim {
+  padding-block: var(--bosluk-satir);
+}
+
+h2 {
+  margin-bottom: var(--bosluk-4);
+  font-size: var(--yazi-bolum);
+  font-weight: var(--agirlik-kalin);
+  line-height: var(--satir-baslik);
+  scroll-margin-top: var(--bosluk-bolum);
+}
+
+.bolum-satir h2,
+.bolum-iletisim h2 {
+  margin-bottom: var(--bosluk-2);
+  scroll-margin-top: var(--bosluk-satir);
+}
+
+.bolum-ic {
+  min-width: 0;
+}
+
+.bolum-ic > p,
+.liste {
+  max-width: var(--olcu-satir);
+}
+
+/* ---------- İletişim ---------- */
 .iletisim {
-  margin-top: var(--bosluk-5);
   display: grid;
-  row-gap: var(--bosluk-2);
+  grid-template-columns: minmax(0, 1fr);
 }
 
+/* Etiket ile değer yan yana durur. Yer yetmezse değer etiketin altına iner. */
 .iletisim div {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: var(--bosluk-3);
-  break-inside: avoid;
 }
 
 .iletisim dt {
-  flex: 0 0 var(--olcu-etiket);
+  flex: 0 0 var(--olcu-iletisim-etiket);
   color: var(--renk-ikincil);
   font-size: var(--yazi-kucuk);
   font-weight: var(--agirlik-normal);
 }
 
 .iletisim dd {
-  flex: 1 1 var(--olcu-deger-taban);
+  display: flex;
+  flex: 1 1 var(--olcu-iletisim-deger);
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--bosluk-2);
   min-width: 0;
 }
 
@@ -337,26 +455,147 @@ h1 {
   align-items: center;
   min-height: var(--olcu-hedef);
   max-width: 100%;
+  padding-block: var(--bosluk-ic-baglanti);
+  font-size: var(--yazi-iletisim);
   font-weight: var(--agirlik-orta);
 }
 
-/* ---------- Bölümler ---------- */
-.bolum {
-  padding-block: var(--bosluk-6) var(--bosluk-bolum);
+/* Kopyalama hatasının açıklaması. Adresin altında tam satır kaplar. */
+.kopya-ileti {
+  flex: 1 0 100%;
+  color: var(--renk-ikincil);
+  font-size: var(--yazi-kucuk);
+}
+
+/* Kopyalama düğmesi. Düğme dokunma alanıdır, görünen yüz içindeki kutudur.
+   Üç etiket aynı hücrede durur. Durum değişince kutunun boyutu oynamaz. */
+.kopya {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--olcu-hedef);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--renk-ikincil);
+  font: inherit;
+  font-size: var(--yazi-kucuk);
+  font-weight: var(--agirlik-orta);
+  cursor: pointer;
+}
+
+.kopya-yuz {
+  display: inline-grid;
+  padding: var(--bosluk-yuz-dikey) var(--bosluk-yuz-yatay);
+  border-radius: var(--kose-dugme);
+  background-color: var(--renk-yuzey);
+  transition-property: background-color, color;
+  transition-duration: var(--sure-kisa);
+  transition-timing-function: var(--egri);
+  transition-delay: var(--gecikme);
+}
+
+.kopya-yuz > span {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+.kopya:hover .kopya-yuz {
+  background-color: var(--renk-yuzey-ustunde);
+  color: var(--renk-murekkep);
+}
+
+.kopya:active .kopya-yuz {
+  background-color: var(--renk-yuzey-basili);
+  color: var(--renk-murekkep);
+}
+
+.kopya-tamam,
+.kopya-hata,
+.kopya[data-durum] .kopya-ad {
+  visibility: hidden;
+}
+
+.kopya[data-durum="tamam"] .kopya-tamam,
+.kopya[data-durum="hata"] .kopya-hata {
+  visibility: visible;
+}
+
+.kopya[data-durum] .kopya-yuz {
+  color: var(--renk-murekkep);
+}
+
+/* ---------- Bölüm gezinmesi ---------- */
+.gezinme {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--bosluk-5);
+  padding-block: var(--bosluk-2);
   border-top: var(--kenar-ince) solid var(--renk-cizgi);
 }
 
-.bolum:last-of-type {
-  padding-bottom: var(--bosluk-7);
+.gezinme-ad {
+  color: var(--renk-ikincil);
+  font-size: var(--yazi-kucuk);
 }
 
-h2 {
-  margin-bottom: var(--bosluk-5);
-  font-size: var(--yazi-bolum);
-  font-weight: var(--agirlik-kalin);
-  line-height: var(--satir-baslik);
+.gezinme ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--bosluk-5);
+  min-width: 0;
 }
 
+.gezinme a,
+.basa {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--olcu-hedef);
+  font-size: var(--yazi-iletisim);
+  font-weight: var(--agirlik-orta);
+}
+
+/* Gezinme bağlantısının alt çizgisi üzerine gelince belirir. Bağlantı nav içinde olduğu için çizgisiz de tanınır. */
+.gezinme a {
+  text-decoration-color: var(--renk-baglanti-cizgi-gizli);
+}
+
+.gezinme a:hover {
+  text-decoration-color: var(--renk-baglanti-ustunde);
+}
+
+/* ---------- Özet sayılar ---------- */
+.sayilar-ad {
+  margin-top: var(--bosluk-5);
+  color: var(--renk-ikincil);
+  font-size: var(--yazi-kucuk);
+}
+
+.sayilar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bosluk-3) var(--bosluk-5);
+  margin-top: var(--bosluk-2);
+}
+
+.sayilar strong,
+.sayilar span {
+  display: block;
+}
+
+.sayilar strong {
+  font-size: var(--yazi-sayi);
+  line-height: var(--satir-sayi);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.sayilar span {
+  color: var(--renk-ikincil);
+  font-size: var(--yazi-kucuk);
+}
+
+/* ---------- İş deneyimi ---------- */
 .gorev + .gorev {
   margin-top: var(--bosluk-7);
 }
@@ -367,29 +606,35 @@ h3 {
   line-height: var(--satir-gorev);
 }
 
+h3 .kurum,
 h3 .rol {
   display: block;
+}
+
+h3 .rol {
   color: var(--renk-vurgu);
   font-size: var(--yazi-govde);
   font-weight: var(--agirlik-orta);
 }
 
-.ust-bilgi {
-  margin-top: var(--bosluk-1);
+.tarih {
   color: var(--renk-ikincil);
-}
-
-/* Ayraç metnin içindedir. Kopyalanan metinde ve PDF'te de parçaları ayırır. */
-.ust-bilgi .ayrac {
-  margin-inline: var(--bosluk-2);
-  color: var(--renk-ikincil);
-}
-
-.ust-bilgi .tarih {
-  color: var(--renk-murekkep);
+  font-size: var(--yazi-iletisim);
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+.gorev-not {
+  color: var(--renk-ikincil);
+  font-size: var(--yazi-kucuk);
+}
+
+/* Ayraç metnin içindedir. Kopyalanan metinde ve PDF'te de parçaları ayırır. */
+.gorev-not .ayrac {
+  margin-inline: var(--bosluk-1);
+  color: var(--renk-isaret);
+}
+
+/* ---------- Listeler ---------- */
 .liste {
   margin-top: var(--bosluk-3);
   padding-left: var(--bosluk-liste-girinti);
@@ -400,40 +645,154 @@ h3 .rol {
 }
 
 .liste li::marker {
-  color: var(--renk-ikincil);
+  color: var(--renk-isaret);
 }
 
-.giris + .liste {
-  margin-top: var(--bosluk-3);
+/* Anahtarlı liste ve tanım listesi. Dar ekranda anahtar üstte, geniş ekranda solda. */
+.anahtarli,
+.baslikli {
+  padding-left: 0;
 }
 
+.anahtarli strong,
+.baslikli strong,
+.tanim dt {
+  display: block;
+}
+
+.baslikli li + li,
 .tanim div + div {
-  margin-top: var(--bosluk-3);
-}
-
-.tanim dt,
-.tanim dd {
-  display: inline;
+  margin-top: var(--bosluk-4);
 }
 
 .alt {
-  padding-block: var(--bosluk-5) var(--bosluk-7);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--bosluk-5);
+  padding-block: var(--bosluk-3) var(--bosluk-7);
   border-top: var(--kenar-ince) solid var(--renk-cizgi);
   color: var(--renk-ikincil);
   font-size: var(--yazi-kucuk);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  a {
-    transition-duration: var(--sure-azaltilmis);
+/* ---------- Genişleyen ekran ---------- */
+/* Medya sorgusu CSS değişkeni okumaz. Eşikler burada sabit yazılıdır.
+   Eşikler rem ile yazılıdır. Yazı büyüyünce yerleşim dar düzene döner. */
+@media (min-width: 24rem) {
+  .sayilar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* ---------- Baskı ve PDF: A4, tek sütun, en çok 2 sayfa ---------- */
+@media (min-width: 40rem) {
+  .gorev-bas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: var(--bosluk-5);
+  }
+
+  .gorev-bas h3 {
+    grid-column: 1;
+  }
+
+  .gorev-bas .tarih {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .gorev-not {
+    grid-column: 1 / -1;
+  }
+
+  .anahtarli li {
+    display: grid;
+    grid-template-columns: var(--olcu-anahtar) minmax(0, 1fr);
+    column-gap: var(--bosluk-4);
+  }
+
+  .anahtarli li + li {
+    margin-top: var(--bosluk-3);
+  }
+
+  /* Anahtar sütunu en uzun anahtar kadar genişler. Anahtar sözcüğü ortadan bölünmez. */
+  .tanim {
+    display: grid;
+    grid-template-columns: var(--olcu-anahtar) minmax(0, 1fr);
+    gap: var(--bosluk-3) var(--bosluk-4);
+  }
+
+  .tanim div {
+    display: contents;
+  }
+}
+
+@media (min-width: 48rem) {
+  .sayilar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .iletisim {
+    grid-template-columns: repeat(2, minmax(0, auto));
+    justify-content: space-between;
+    column-gap: var(--bosluk-5);
+  }
+
+  /* Yan yana iki grupta sütun genişliği içeriğe göre ölçülür. Değer kendi genişliğinde durur. */
+  .iletisim dd {
+    flex-basis: auto;
+  }
+}
+
+@media (min-width: 62rem) {
+  .sarmal {
+    max-width: calc(var(--olcu-etiket-sutun) + var(--bosluk-sutun) + var(--olcu-icerik) + 2 * var(--bosluk-kenar));
+  }
+
+  .bolum,
+  .gezinme {
+    display: grid;
+    grid-template-columns: var(--olcu-etiket-sutun) minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: var(--bosluk-sutun);
+  }
+
+  .bolum > h2 {
+    margin-bottom: 0;
+    font-size: var(--yazi-bolum-etiket);
+    line-height: var(--satir-govde);
+  }
+}
+
+/* Bölüm adı uzun bölümde okurla birlikte kayar. Yalnız geniş ve yeterince yüksek ekranda. */
+@media (min-width: 62rem) and (min-height: 30rem) {
+  .bolum > h2 {
+    position: sticky;
+    top: var(--olcu-yapiskan-ust);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  .kopya-yuz,
+  .dugme-ok {
+    transition-duration: var(--sure-azaltilmis);
+  }
+
+  .dugme:hover .dugme-ok,
+  .dugme:focus-visible .dugme-ok,
+  .dugme:active .dugme-ok {
+    transform: none;
+  }
+}
+
+/* ---------- Baskı ve PDF: A4, en çok 2 sayfa ---------- */
 /* @page kuralı CSS değişkeni okumaz. Kenar boşluğu bu yüzden burada sabit yazılıdır. */
 @page {
   size: A4;
-  margin: 12mm 15mm;
+  margin: 11mm 15mm;
 }
 
 @media print {
@@ -442,30 +801,48 @@ h3 .rol {
     --renk-murekkep: #111a30;
     --renk-ikincil: #3d4659;
     --renk-vurgu: #8a3912;
-    --renk-cizgi: #c9c9c9;
+    --renk-cizgi: #bdbdbd;
+    --renk-isaret: #6b7183;
     --yazi-kucuk: 10.5pt;
+    --yazi-iletisim: 10.5pt;
     --yazi-govde: 10.5pt;
     --yazi-unvan: 12pt;
-    --yazi-gorev: 11.5pt;
-    --yazi-bolum: 13pt;
-    --yazi-ad: 24pt;
-    --satir-govde: 1.28;
-    --bosluk-1: 0.5pt;
+    --yazi-unvan-alan: 10.5pt;
+    --yazi-gorev: 11pt;
+    --yazi-sayi: 12pt;
+    --yazi-bolum: 10.5pt;
+    --yazi-bolum-etiket: 10.5pt;
+    --yazi-ad: 26pt;
+    --satir-govde: 1.27;
+    --satir-unvan: 1.3;
+    --satir-iletisim: 1.2;
+    --satir-gorev: 1.3;
+    --bosluk-1: 1pt;
     --bosluk-2: 1.5pt;
-    --bosluk-3: 3pt;
+    --bosluk-3: 2pt;
     --bosluk-4: 4pt;
-    --bosluk-5: 4pt;
-    --bosluk-6: 5pt;
-    --bosluk-7: 7.5pt;
+    --bosluk-5: 5pt;
+    --bosluk-6: 8pt;
+    --bosluk-7: 7pt;
     --bosluk-kenar: 0pt;
     --bosluk-bolum: 7pt;
-    --olcu-sutun: 100%;
+    --bosluk-satir: 6pt;
+    --bosluk-sutun: 12pt;
+    --bosluk-baski-sutun: 20pt;
+    --bosluk-ic-baglanti: 0pt;
+    --olcu-etiket-sutun: 76pt;
+    --olcu-iletisim-etiket: 58pt;
+    --olcu-anahtar: 76pt;
     --olcu-hedef: 0pt;
-    --olcu-etiket: auto;
+    --olcu-satir: none;
+    --kenar-ince: 0.5pt;
   }
 
   .ust,
-  .atla {
+  .atla,
+  .gezinme,
+  .kopya,
+  .basa {
     display: none;
   }
 
@@ -481,16 +858,48 @@ h3 .rol {
     text-decoration-line: none;
   }
 
+  /* Ad solda, iletişim sağda. İletişim başlığı baskıda yer tutmaz. */
   .kimlik {
-    padding-top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: var(--bosluk-baski-sutun);
+    align-items: end;
+    padding-bottom: var(--bosluk-bolum);
   }
 
-  .unvan span {
+  .kimlik-ad,
+  .bolum-iletisim {
+    padding-block: 0;
+  }
+
+  .kimlik .bolum-iletisim {
+    display: block;
+    border-top: 0;
+  }
+
+  .bolum-iletisim h2 {
+    display: none;
+  }
+
+  .iletisim {
+    grid-template-columns: max-content;
+    line-height: var(--satir-iletisim);
+  }
+
+  .iletisim div {
+    flex-wrap: nowrap;
+  }
+
+  .iletisim dd {
+    display: block;
+    flex: none;
+    white-space: nowrap;
+  }
+
+  .iletisim a {
     display: inline;
-  }
-
-  .unvan-rol::after {
-    content: " |";
+    max-width: none;
+    font-weight: var(--agirlik-normal);
   }
 
   /* Sıkı harf aralığı PDF metin katmanında sözcük boşluğunu yutar. Baskıda kapalıdır. */
@@ -498,7 +907,56 @@ h3 .rol {
     letter-spacing: var(--harf-baski);
   }
 
-  /* Baskıda kurum ve görev tek satırdadır. Gizli virgül görünür olur. */
+  /* Harf çifti sıkıştırması unvan satırında sözcük boşluğunu daraltır. PDF metin okuyucular boşluğu kaçırır. */
+  .unvan {
+    margin-top: var(--bosluk-3);
+    font-kerning: none;
+    word-spacing: var(--sozcuk-baski);
+  }
+
+  /* Tireli terim baskıda satır sonunda bölünmez. PDF metin okuyucular satır sonu tiresini siler. */
+  .bolunmez {
+    white-space: nowrap;
+  }
+
+  /* Bölüm adı solda dar bir sütundadır. Ad ile içerik aynı satırda başlar, ad sayfa sonunda yalnız kalmaz. */
+  .bolum {
+    display: grid;
+    grid-template-columns: var(--olcu-etiket-sutun) minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: var(--bosluk-sutun);
+  }
+
+  .bolum > h2 {
+    position: static;
+    margin-bottom: 0;
+    line-height: var(--satir-govde);
+    break-after: avoid;
+  }
+
+  /* Baskıda kurum ve görev tek satırdadır. Gizli virgül görünür olur. Tarih aynı satırda sağdadır. */
+  .gorev-bas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: var(--bosluk-5);
+    break-after: avoid;
+  }
+
+  .gorev-bas h3 {
+    grid-column: 1;
+  }
+
+  .gorev-bas .tarih {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .gorev-not {
+    grid-column: 1 / -1;
+  }
+
+  h3 .kurum,
   h3 .rol {
     display: inline;
   }
@@ -510,39 +968,47 @@ h3 .rol {
     clip-path: none;
   }
 
-  .iletisim {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--bosluk-baski-iletisim);
+  .sayilar {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--bosluk-sutun);
   }
 
-  .iletisim div {
-    flex-wrap: nowrap;
-    column-gap: var(--bosluk-baski-etiket);
+  .anahtarli li {
+    display: grid;
+    grid-template-columns: var(--olcu-anahtar) minmax(0, 1fr);
+    column-gap: var(--bosluk-4);
   }
 
-  .iletisim dd {
-    flex: 0 1 auto;
+  .tanim {
+    display: grid;
+    grid-template-columns: var(--olcu-anahtar) minmax(0, 1fr);
+    gap: var(--bosluk-3) var(--bosluk-4);
   }
 
-  h2,
-  h3,
-  .ust-bilgi,
-  .giris {
+  .tanim div {
+    display: contents;
+  }
+
+  /* Baskıda proje adı ile açıklaması aynı paragraftadır. */
+  .baslikli strong {
+    display: inline;
+  }
+
+  .giris,
+  .sayilar-ad {
     break-after: avoid;
   }
 
+  /* Görev, madde ve kısa bölüm sayfa sonunda ortadan bölünmez. */
+  .gorev,
   .liste li,
-  .tanim div,
+  .tanim dd,
+  .sayilar,
   .bolum-kisa {
     break-inside: avoid;
   }
 
-  .bolum:last-of-type {
-    padding-bottom: var(--bosluk-6);
-  }
-
   .alt {
-    padding-block: var(--bosluk-5) 0;
+    padding-block: var(--bosluk-3) 0;
   }
 }

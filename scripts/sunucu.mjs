@@ -7,6 +7,7 @@ import path from 'node:path';
 const TURLER = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
   '.woff2': 'font/woff2',
   '.pdf': 'application/pdf',
   '.md': 'text/markdown; charset=utf-8',

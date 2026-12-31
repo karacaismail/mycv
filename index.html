@@ -26,6 +26,7 @@
       });
     })();
   </script>
+  <script src="cv.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -44,205 +45,273 @@
 <body>
   <a class="atla" href="#icerik">İçeriğe geçin</a>
 
-  <header class="ust">
+  <header class="ust" id="bas">
     <div class="sarmal">
       <a class="dil" href="en/" hreflang="en" lang="en">English</a>
-      <a class="dugme" href="ismail-karaca-cv-tr.pdf" download>PDF indir</a>
+      <a class="dugme" href="ismail-karaca-cv-tr.pdf" download><svg class="dugme-simge" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><g class="dugme-ok"><path d="M8 2v8"/><path d="M4.5 6.5 8 10l3.5-3.5"/></g><path d="M3 13.5h10"/></svg>PDF indirin</a>
     </div>
   </header>
 
   <main id="icerik" tabindex="-1">
     <div class="sarmal">
       <header class="kimlik">
-        <h1>İsmail Karaca</h1>
-        <p class="unvan">
-          <span class="unvan-rol">Yönetici, Danışman ve Kurucu</span>
-          <span class="unvan-alan">B2B E-Ticaret, SaaS ve Dijital Dönüşüm</span>
-        </p>
-        <p class="konum">İstanbul, Türkiye</p>
+        <div class="kimlik-ad">
+          <h1>İsmail Karaca</h1>
+          <p class="unvan">
+            <span class="unvan-rol">Yönetici, Danışman ve Kurucu</span>
+            <span class="unvan-alan">B2B E-Ticaret, SaaS ve Dijital Dönüşüm</span>
+          </p>
+          <p class="konum">İstanbul, Türkiye</p>
+        </div>
 
-        <dl class="iletisim">
-          <div>
-            <dt>Telefon</dt>
-            <dd><a href="tel:+905322951080">+90 (0532) 295 10 80</a></dd>
+        <section class="bolum bolum-iletisim" aria-labelledby="iletisim">
+          <h2 id="iletisim">İletişim</h2>
+          <div class="bolum-ic iletisim">
+            <dl>
+              <div>
+                <dt>Telefon</dt>
+                <dd><a href="tel:+905322951080">+90 (0532) 295 10 80</a></dd>
+              </div>
+              <div>
+                <dt>WhatsApp</dt>
+                <dd><a href="https://wa.me/905322951080">wa.me/<wbr>905322951080</a></dd>
+              </div>
+              <div>
+                <dt>E-posta</dt>
+                <dd><a href="mailto:ismail@karacaismail.com">ismail<wbr>@karacaismail.com</a> <button class="kopya" type="button" hidden data-kopya="ismail@karacaismail.com" aria-label="E-posta adresini kopyalayın" data-ileti-tamam="E-posta adresi kopyalandı." data-ileti-hata="Adres kopyalanamadı. Adresi elle seçip kopyalayın."><span class="kopya-yuz"><span class="kopya-ad">Kopyalayın</span><span class="kopya-tamam">Kopyalandı</span><span class="kopya-hata">Olmadı</span></span></button><span class="kopya-ileti gizli" role="status" id="kopya-durum"></span></dd>
+              </div>
+            </dl>
+            <dl>
+              <div>
+                <dt>Site</dt>
+                <dd><a href="https://karacaismail.com" rel="me">karacaismail.com</a></dd>
+              </div>
+              <div>
+                <dt>LinkedIn</dt>
+                <dd><a href="https://www.linkedin.com/in/karacaismailofficial/" rel="me">linkedin.com/<wbr>in/<wbr>karacaismailofficial</a></dd>
+              </div>
+              <div>
+                <dt>GitHub</dt>
+                <dd><a href="https://github.com/karacaismail" rel="me">github.com/<wbr>karacaismail</a></dd>
+              </div>
+              <div>
+                <dt>Behance</dt>
+                <dd><a href="https://www.behance.net/karacaismail" rel="me">behance.net/<wbr>karacaismail</a></dd>
+              </div>
+            </dl>
           </div>
-          <div>
-            <dt>WhatsApp</dt>
-            <dd><a href="https://wa.me/905322951080">wa.me/<wbr>905322951080</a></dd>
-          </div>
-          <div>
-            <dt>E-posta</dt>
-            <dd><a href="mailto:karacai@yandex.com">karacai<wbr>@yandex.com</a></dd>
-          </div>
-          <div>
-            <dt>Site</dt>
-            <dd><a href="https://karacaismail.com" rel="me">karacaismail.com</a></dd>
-          </div>
-          <div>
-            <dt>LinkedIn</dt>
-            <dd><a href="https://www.linkedin.com/in/karacaismailofficial/" rel="me">linkedin.com/<wbr>in/<wbr>karacaismailofficial</a></dd>
-          </div>
-          <div>
-            <dt>GitHub</dt>
-            <dd><a href="https://github.com/karacaismail" rel="me">github.com/<wbr>karacaismail</a></dd>
-          </div>
-          <div>
-            <dt>Behance</dt>
-            <dd><a href="https://www.behance.net/karacaismail" rel="me">behance.net/<wbr>karacaismail</a></dd>
-          </div>
-        </dl>
+        </section>
       </header>
+
+      <nav class="gezinme" aria-labelledby="gezinme-ad">
+        <p class="gezinme-ad" id="gezinme-ad">Bölümler</p>
+        <ul role="list">
+          <li><a href="#ozet">Özet</a></li>
+          <li><a href="#deneyim">Deneyim</a></li>
+          <li><a href="#urunler">Ürünler</a></li>
+          <li><a href="#projeler">Projeler</a></li>
+          <li><a href="#yetkinlikler">Yetkinlikler</a></li>
+          <li><a href="#egitim">Eğitim</a></li>
+          <li><a href="#sertifikalar">Sertifikalar</a></li>
+          <li><a href="#diller">Diller</a></li>
+        </ul>
+      </nav>
 
       <section class="bolum" aria-labelledby="ozet">
         <h2 id="ozet">Profesyonel özet</h2>
-        <p>B2B e-ticaret, SaaS ve dijital dönüşüm alanlarında yönetici, danışman ve kurucu. Turksab Group bünyesinde <span lang="en">Chief Philosophy Officer</span>, CronBI'da CEO, istoc.com'da CTO. Titanlar'da eğitmen ve danışman. Karaca Consultant A.Ş. ile danışmanlık veriyor. AtonotA, corecore ve idpass'in sahibi ve kurucusu. Hajans ve HTH Group döneminde 4,2 milyon avro ciro, 1,8 milyon avro tasarruf ve 120+ kurumsal müşteri.</p>
+        <div class="bolum-ic">
+          <p>B2B e-ticaret, SaaS ve dijital dönüşüm alanlarında yönetici, danışman ve kurucu. Turksab Group bünyesinde <span lang="en">Chief Philosophy Officer</span>, CronBI'da CEO, istoc.com'da CTO. Titanlar'da eğitmen ve danışman. Karaca Consultant A.Ş. ile danışmanlık veriyor. AtonotA, corecore ve idpass'in sahibi ve kurucusu. Hajans ve HTH Group döneminde 4,2 milyon avro ciro, 1,8 milyon avro tasarruf ve 120+ kurumsal müşteri.</p>
+          <p class="sayilar-ad" id="sayilar-ad">Hajans ve HTH Group dönemi</p>
+          <ul class="sayilar" role="list" aria-labelledby="sayilar-ad">
+            <li><strong>4,2 milyon avro</strong> <span>ciro</span></li>
+            <li><strong>1,8 milyon avro</strong> <span>tasarruf</span></li>
+            <li><strong>120+</strong> <span>kurumsal müşteri</span></li>
+            <li><strong>%34</strong> <span>EBITDA marjı, Hajans</span></li>
+          </ul>
+        </div>
       </section>
 
       <section class="bolum" aria-labelledby="deneyim">
         <h2 id="deneyim">İş deneyimi</h2>
+        <div class="bolum-ic">
 
-        <article class="gorev">
-          <h3><span class="kurum">Turksab Group</span><span class="gizli">, </span><span class="rol" lang="en">Chief Philosophy Officer</span></h3>
-          <p class="ust-bilgi"><span class="tarih"><time datetime="2025-07-16">16 Temmuz 2025</time> - halen</span></p>
-          <ul class="liste">
-            <li>Grubun en üst düzey yöneticisi olarak strateji kuruyorum ve karar alıyorum.</li>
-            <li><strong>CronBI, CEO:</strong> Şirketi yönetiyorum.</li>
-            <li><strong>istoc.com, CTO:</strong> Girişimin yazılım geliştirmesini yönetiyorum.</li>
-            <li><strong>thoptan.com, genel koordinatör:</strong> Girişimin yazılım geliştirmesinin yürütülmesini sağlıyorum.</li>
-          </ul>
-        </article>
+          <article class="gorev">
+            <header class="gorev-bas">
+              <h3><span class="kurum">Turksab Group</span><span class="gizli">, </span><span class="rol" lang="en">Chief Philosophy Officer</span></h3>
+              <p class="tarih"><time datetime="2025-07-16">16 Temmuz 2025</time> - halen</p>
+            </header>
+            <ul class="liste">
+              <li>Grubun en üst düzey yöneticisi olarak strateji kuruyorum ve karar alıyorum.</li>
+              <li><strong>CronBI, CEO:</strong> Şirketi yönetiyorum.</li>
+              <li><strong>istoc.com, CTO:</strong> Girişimin yazılım geliştirmesini yönetiyorum.</li>
+              <li><strong>thoptan.com, genel koordinatör:</strong> Girişimin yazılım geliştirmesinin yürütülmesini sağlıyorum.</li>
+            </ul>
+          </article>
 
-        <article class="gorev">
-          <h3><span class="kurum">Titanlar</span><span class="gizli">, </span><span class="rol">Eğitmen ve danışman</span></h3>
-          <p class="ust-bilgi"><span class="tarih"><time datetime="2023">2023</time> - halen</span></p>
-          <ul class="liste">
-            <li>Deneyimimi eğitimlerle gençlere aktarıyorum.</li>
-            <li>İşletmelere yol gösteriyorum.</li>
-            <li>Eğitimlerden doğan fırsatlarda danışmanlık veriyorum.</li>
-          </ul>
-        </article>
+          <article class="gorev">
+            <header class="gorev-bas">
+              <h3><span class="kurum">Titanlar</span><span class="gizli">, </span><span class="rol">Eğitmen ve danışman</span></h3>
+              <p class="tarih"><time datetime="2023">2023</time> - halen</p>
+            </header>
+            <ul class="liste">
+              <li>Deneyimimi eğitimlerle gençlere aktarıyorum.</li>
+              <li>İşletmelere yol gösteriyorum.</li>
+              <li>Eğitimlerden doğan fırsatlarda danışmanlık veriyorum.</li>
+            </ul>
+          </article>
 
-        <article class="gorev">
-          <h3><span class="kurum">Karaca Consultant A.Ş.</span><span class="gizli">, </span><span class="rol">Yönetim danışmanlığı</span></h3>
-          <p class="ust-bilgi"><span class="tarih">Halen</span> <span class="ayrac">|</span> <span>İstanbul</span></p>
-          <ul class="liste">
-            <li>Strateji çalışmalarına liderlik ediyorum.</li>
-            <li>Şirket sahiplerine ve yönetim kurullarına büyüme, sermaye tahsisi ve kurumsal dönüşüm konularında danışmanlık veriyorum.</li>
-          </ul>
-        </article>
+          <article class="gorev">
+            <header class="gorev-bas">
+              <h3><span class="kurum">Karaca Consultant A.Ş.</span><span class="gizli">, </span><span class="rol">Yönetim danışmanlığı</span></h3>
+              <p class="tarih">Halen</p>
+              <p class="gorev-not"><span>İstanbul</span></p>
+            </header>
+            <ul class="liste">
+              <li>Strateji çalışmalarına liderlik ediyorum.</li>
+              <li>Şirket sahiplerine ve yönetim kurullarına büyüme, sermaye tahsisi ve kurumsal dönüşüm konularında danışmanlık veriyorum.</li>
+            </ul>
+          </article>
 
-        <article class="gorev">
-          <h3><span class="kurum">Hajans Ar-Ge Teknolojileri A.Ş.</span><span class="gizli">, </span><span class="rol">CTO</span></h3>
-          <p class="ust-bilgi"><span class="tarih"><time datetime="2019">2019</time> - <time datetime="2023">2023</time></span> <span class="ayrac">|</span> <span>Zaim Teknopark</span> <span class="ayrac">|</span> <span>HTH Group, Hajans'ın çatı şirketidir.</span></p>
-          <ul class="liste">
-            <li>Hajans ve HTH Group döneminde: 4,2 milyon avro ciro, 1,8 milyon avro tasarruf, 120+ kurumsal müşteri.</li>
-            <li>Hajans'ta %34 EBITDA marjı.</li>
-            <li>B2B, B2C, C2C ve D2C modelleri arasında geçiş yapabilen global e-ticaret platformunun stratejisini ve geliştirmesini yönettim.</li>
-            <li>30+ kişilik teknik ekibi yönettim. Ekip SaaS e-ticaret ürünleri geliştirdi.</li>
-            <li>E-ticaret, bulut ve ERP alanlarında yazılım portföyü kurdum.</li>
-            <li>Çoğu yeni mezun olan ekiple bir yıldan kısa sürede ilk sürümü çıkardık. Altı ay sonra ürünü ölçekledik.</li>
-            <li>En İnovatif CTO Ödülü, 2022. En Profesyonel Proje Ödülü, 2023.</li>
-          </ul>
-        </article>
+          <article class="gorev">
+            <header class="gorev-bas">
+              <h3><span class="kurum">Hajans Ar-Ge Teknolojileri A.Ş.</span><span class="gizli">, </span><span class="rol">CTO</span></h3>
+              <p class="tarih"><time datetime="2019">2019</time> - <time datetime="2023">2023</time></p>
+              <p class="gorev-not"><span>Zaim Teknopark</span> <span class="ayrac">|</span> <span>HTH Group, Hajans'ın çatı şirketidir.</span></p>
+            </header>
+            <ul class="liste">
+              <li>Hajans ve HTH Group döneminde: 4,2 milyon avro ciro, 1,8 milyon avro tasarruf, 120+ kurumsal müşteri.</li>
+              <li>Hajans'ta %34 EBITDA marjı.</li>
+              <li>B2B, B2C, C2C ve D2C modelleri arasında geçiş yapabilen global e-ticaret platformunun stratejisini ve geliştirmesini yönettim.</li>
+              <li>30+ kişilik teknik ekibi yönettim. Ekip SaaS e-ticaret ürünleri geliştirdi.</li>
+              <li>E-ticaret, bulut ve ERP alanlarında yazılım portföyü kurdum.</li>
+              <li>Çoğu yeni mezun olan ekiple bir yıldan kısa sürede ilk sürümü çıkardık. Altı ay sonra ürünü ölçekledik.</li>
+              <li>En İnovatif CTO Ödülü, 2022. En Profesyonel Proje Ödülü, 2023.</li>
+            </ul>
+          </article>
 
-        <article class="gorev">
-          <h3><span class="kurum">HTH Group A.Ş.</span><span class="gizli">, </span><span class="rol">Dijital Dönüşüm Müdürü</span></h3>
-          <p class="ust-bilgi"><span class="tarih"><time datetime="2019">2019</time> - <time datetime="2020">2020</time></span> <span class="ayrac">|</span> <span>Talaşlı imalat sektörü</span></p>
-          <ul class="liste">
-            <li>Şirketler grubunun dijital dönüşüm stratejisini yönettim.</li>
-            <li>ERP sistemlerini kurdum ve iş süreçlerini dijitale taşıdım.</li>
-            <li>Marka ve dijital pazarlama için büyüme stratejisini belirledim.</li>
-            <li>Çay ve kahve siparişini ERP üzerinden mutfağa ileten oyunlaştırılmış bir uygulama kurdum. Uygulama ekip motivasyonunu artırdı.</li>
-          </ul>
-        </article>
+          <article class="gorev">
+            <header class="gorev-bas">
+              <h3><span class="kurum">HTH Group A.Ş.</span><span class="gizli">, </span><span class="rol">Dijital Dönüşüm Müdürü</span></h3>
+              <p class="tarih"><time datetime="2019">2019</time> - <time datetime="2020">2020</time></p>
+              <p class="gorev-not"><span>Talaşlı imalat sektörü</span></p>
+            </header>
+            <ul class="liste">
+              <li>Şirketler grubunun dijital dönüşüm stratejisini yönettim.</li>
+              <li>ERP sistemlerini kurdum ve iş süreçlerini dijitale taşıdım.</li>
+              <li>Marka ve dijital pazarlama için büyüme stratejisini belirledim.</li>
+              <li>Çay ve kahve siparişini ERP üzerinden mutfağa ileten oyunlaştırılmış bir uygulama kurdum. Uygulama ekip motivasyonunu artırdı.</li>
+            </ul>
+          </article>
 
-        <article class="gorev">
-          <h3><span class="kurum">Nego-Global Ltd. Şti.</span><span class="gizli">, </span><span class="rol">Dijital Pazarlama Müdürü</span></h3>
-          <p class="ust-bilgi"><span class="tarih"><time datetime="2018">2018</time> - <time datetime="2019">2019</time></span> <span class="ayrac">|</span> <span>Ayakkabı sektörü</span></p>
-          <ul class="liste">
-            <li>90 günde sıfırdan 90.000 $+ e-ihracat cirosu elde ettik.</li>
-            <li>Paralel ve çevik ekipler kurarak 20+ kişilik organizasyonu yönettim.</li>
-            <li>Özel tasarım ürünler için üretim ve uluslararası satış stratejisini belirledim.</li>
-          </ul>
-        </article>
+          <article class="gorev">
+            <header class="gorev-bas">
+              <h3><span class="kurum">Nego-Global Ltd. Şti.</span><span class="gizli">, </span><span class="rol">Dijital Pazarlama Müdürü</span></h3>
+              <p class="tarih"><time datetime="2018">2018</time> - <time datetime="2019">2019</time></p>
+              <p class="gorev-not"><span>Ayakkabı sektörü</span></p>
+            </header>
+            <ul class="liste">
+              <li>90 günde sıfırdan 90.000 $+ e-ihracat cirosu elde ettik.</li>
+              <li>Paralel ve çevik ekipler kurarak 20+ kişilik organizasyonu yönettim.</li>
+              <li>Özel tasarım ürünler için üretim ve uluslararası satış stratejisini belirledim.</li>
+            </ul>
+          </article>
 
-        <article class="gorev">
-          <h3><span class="kurum">Bağımsız danışman</span></h3>
-          <p class="ust-bilgi"><span class="tarih"><time datetime="2016">2016</time> - <time datetime="2018">2018</time></span></p>
-          <ul class="liste">
-            <li>Dijital dönüşüm, e-ihracat, entegrasyon, ERP ve bulut projelerinde danışmanlık verdim.</li>
-          </ul>
-        </article>
+          <article class="gorev">
+            <header class="gorev-bas">
+              <h3><span class="kurum">Bağımsız danışman</span></h3>
+              <p class="tarih"><time datetime="2016">2016</time> - <time datetime="2018">2018</time></p>
+            </header>
+            <ul class="liste">
+              <li>Dijital dönüşüm, e-ihracat, entegrasyon, ERP ve bulut projelerinde danışmanlık verdim.</li>
+            </ul>
+          </article>
 
-        <article class="gorev">
-          <h3><span class="kurum">Aveneva360</span><span class="gizli">, </span><span class="rol">Kurucu ve CEO</span></h3>
-          <p class="ust-bilgi"><span class="tarih"><time datetime="2010">2010</time> - <time datetime="2016">2016</time></span> <span class="ayrac">|</span> <span>İstanbul</span></p>
-          <ul class="liste">
-            <li>Matbaa, web sitesi, SEO ve sosyal medya alanlarında çalışan ajansı kurdum.</li>
-            <li>36 kişilik ekibi yönettim.</li>
-            <li>Ajansı 2016'da devrettim.</li>
-          </ul>
-        </article>
+          <article class="gorev">
+            <header class="gorev-bas">
+              <h3><span class="kurum">Aveneva360</span><span class="gizli">, </span><span class="rol">Kurucu ve CEO</span></h3>
+              <p class="tarih"><time datetime="2010">2010</time> - <time datetime="2016">2016</time></p>
+              <p class="gorev-not"><span>İstanbul</span></p>
+            </header>
+            <ul class="liste">
+              <li>Matbaa, web sitesi, SEO ve sosyal medya alanlarında çalışan ajansı kurdum.</li>
+              <li>36 kişilik ekibi yönettim.</li>
+              <li>Ajansı 2016'da devrettim.</li>
+            </ul>
+          </article>
+        </div>
       </section>
 
       <section class="bolum bolum-kisa" aria-labelledby="urunler">
         <h2 id="urunler">Kendi ürünlerim</h2>
-        <p class="giris"><strong>AtonotA, corecore ve idpass:</strong> Sahibi ve kurucusuyum.</p>
-        <ul class="liste">
-          <li><strong>AtonotA:</strong> İstanbul merkezli çatı şirket. Teknoloji girişimlerine sermaye ortağı olur.</li>
-          <li><strong>corecore:</strong> Çok şirketli SaaS altyapısı.</li>
-          <li><strong>idpass:</strong> Birçok uygulamaya tek hesapla giriş.</li>
-        </ul>
+        <div class="bolum-ic">
+          <p class="giris"><strong>AtonotA, corecore ve idpass:</strong> Sahibi ve kurucusuyum.</p>
+          <ul class="liste anahtarli" role="list">
+            <li><strong>AtonotA:</strong> <span>İstanbul merkezli çatı şirket. Teknoloji girişimlerine sermaye ortağı olur.</span></li>
+            <li><strong>corecore:</strong> <span>Çok şirketli SaaS altyapısı.</span></li>
+            <li><strong>idpass:</strong> <span>Birçok uygulamaya tek hesapla giriş.</span></li>
+          </ul>
+        </div>
       </section>
 
       <section class="bolum" aria-labelledby="projeler">
         <h2 id="projeler">Seçilmiş projeler</h2>
-        <ul class="liste">
-          <li><strong>Yapay zekâ destekli e-ticaret platformu:</strong> Müşteri sorularını yanıtlayan sohbet robotu ve TensorFlow tabanlı ürün öneri sistemi geliştirdim. Ortalama sepet tutarı %27 arttı.</li>
-          <li><strong>IoT bağlantılı SaaS sistemi:</strong> Tedarik zincirinde IoT tabanlı otomasyon geliştirdim. Üretim verimliliği %18 arttı.</li>
-          <li><strong>Özel sunucuda yapay zekâ modelleri:</strong> Llama, Mistral, Qwen, Falcon ve DeepSeek modellerini kendi sunucularımıza kurdum. Test ve geliştirme ortamının stratejisini oluşturdum.</li>
-        </ul>
+        <div class="bolum-ic">
+          <ul class="liste baslikli" role="list">
+            <li><strong>Yapay zekâ destekli e-ticaret platformu:</strong> Müşteri sorularını yanıtlayan sohbet robotu ve TensorFlow tabanlı ürün öneri sistemi geliştirdim. Ortalama sepet tutarı %27 arttı.</li>
+            <li><strong>IoT bağlantılı SaaS sistemi:</strong> Tedarik zincirinde IoT tabanlı otomasyon geliştirdim. Üretim verimliliği %18 arttı.</li>
+            <li><strong>Özel sunucuda yapay zekâ modelleri:</strong> Llama, Mistral, Qwen, Falcon ve DeepSeek modellerini kendi sunucularımıza kurdum. Test ve geliştirme ortamının stratejisini oluşturdum.</li>
+          </ul>
+        </div>
       </section>
 
       <section class="bolum bolum-kisa" aria-labelledby="yetkinlikler">
         <h2 id="yetkinlikler">Yetkinlikler</h2>
-        <dl class="tanim">
-          <div>
-            <dt>Yönetim:</dt>
-            <dd>Stratejik planlama, kurumsal strateji, ekip kurma ve yönetme, proje yönetimi, çevik liderlik</dd>
-          </div>
-          <div>
-            <dt>Alan:</dt>
-            <dd>Dijital dönüşüm, e-ticaret ve e-ihracat stratejisi, ERP sistemleri, dijital pazarlama</dd>
-          </div>
-          <div>
-            <dt>Teknik:</dt>
-            <dd>PHP, JavaScript, Python, Node.js, Docker, Linux, yapay zekâ ve makine öğrenmesi</dd>
-          </div>
-          <div>
-            <dt>Araçlar:</dt>
-            <dd>Odoo ERP, AWS, Azure, Google Cloud, TensorFlow, Jira, ClickUp, Claude, açık kaynak dil modelleri</dd>
-          </div>
-        </dl>
+        <div class="bolum-ic">
+          <dl class="tanim">
+            <div>
+              <dt>Yönetim:</dt>
+              <dd>Stratejik planlama, kurumsal strateji, ekip kurma ve yönetme, proje yönetimi, çevik liderlik</dd>
+            </div>
+            <div>
+              <dt>Alan:</dt>
+              <dd>Dijital dönüşüm, e-ticaret ve e-ihracat stratejisi, ERP sistemleri, dijital pazarlama</dd>
+            </div>
+            <div>
+              <dt>Teknik:</dt>
+              <dd>PHP, JavaScript, Python, Node.js, Docker, Linux, yapay zekâ ve makine öğrenmesi</dd>
+            </div>
+            <div>
+              <dt>Araçlar:</dt>
+              <dd>Odoo ERP, AWS, Azure, Google Cloud, TensorFlow, Jira, ClickUp, Claude, açık kaynak dil modelleri</dd>
+            </div>
+          </dl>
+        </div>
       </section>
 
-      <section class="bolum bolum-kisa" aria-labelledby="egitim">
+      <section class="bolum bolum-kisa bolum-satir" aria-labelledby="egitim">
         <h2 id="egitim">Eğitim</h2>
-        <p>Anadolu Üniversitesi, Açıköğretim Fakültesi, Eskişehir. İşletme lisans programı, 2009 mezunu.</p>
+        <div class="bolum-ic">
+          <p>Anadolu Üniversitesi, Açıköğretim Fakültesi, Eskişehir. İşletme lisans programı, 2009 mezunu.</p>
+        </div>
       </section>
 
-      <section class="bolum bolum-kisa" aria-labelledby="sertifikalar">
+      <section class="bolum bolum-kisa bolum-satir" aria-labelledby="sertifikalar">
         <h2 id="sertifikalar">Sertifikalar</h2>
-        <p lang="en">Agile Certified Practitioner, Scrum Master Certification, Google Cloud Fundamentals, SQL Database Management, Advanced JavaScript</p>
+        <div class="bolum-ic">
+          <p lang="en">Agile Certified Practitioner, Scrum Master Certification, Google Cloud Fundamentals, SQL Database Management, Advanced JavaScript</p>
+        </div>
       </section>
 
-      <section class="bolum bolum-kisa" aria-labelledby="diller">
+      <section class="bolum bolum-kisa bolum-satir" aria-labelledby="diller">
         <h2 id="diller">Diller</h2>
-        <p>Türkçe (ana dil), İngilizce (B1)</p>
+        <div class="bolum-ic">
+          <p>Türkçe (ana dil), İngilizce (B1)</p>
+        </div>
       </section>
 
       <footer class="alt">
-        <p>Son güncelleme: <time datetime="2026-12-31">31 Aralık 2026</time></p>
+        <p>Son güncelleme: <time datetime="2026-12-31">31 Aralık 2026 Perşembe günü</time></p>
+        <a class="basa" href="#bas">Başa dönün</a>
       </footer>
     </div>
   </main>

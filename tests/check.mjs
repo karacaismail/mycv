@@ -23,7 +23,7 @@ const DILLER = [
     yol: '',
     kaynak: 'ismail-karaca-cv-yeni.md',
     pdf: 'ismail-karaca-cv-tr.pdf',
-    pdfMetni: 'PDF indir',
+    pdfMetni: 'PDF indirin',
     oburDil: 'en',
   },
   {
@@ -37,11 +37,21 @@ const DILLER = [
 ];
 
 const TELEFON = '+90 (0532) 295 10 80';
-const EPOSTA = 'karacai@yandex.com';
+const EPOSTA = 'ismail@karacaismail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/karacaismailofficial/';
 const ESKI_IZLER = ['Intellience', '2020 - 2023', 'Cover', 'Uzman', 'cdn.', 'ismailkaracaofficial', '1000+', '3000+', 'Japonca', 'Japanese'];
-const YASAK_IFADELER = ['Fikir babası', 'Frappe', 'ERPNext', 'Keycloak', 'CronHR', 'titanlar.com', 'cronbi.com', 'merhaba@karacaismail.com', 'hissedar', 'girişimim', 'tailwind', 'feather'];
+const YASAK_IFADELER = ['Fikir babası', 'Frappe', 'ERPNext', 'Keycloak', 'CronHR', 'titanlar.com', 'cronbi.com', 'merhaba@karacaismail.com', 'yandex.com', 'hissedar', 'girişimim', 'tailwind', 'feather'];
 const GENISLIKLER = [320, 360, 375, 390, 768, 1366];
+// Unvan satırı PDF metin katmanında sözcük boşluklarıyla aranır.
+const UNVAN = { tr: 'Yönetici, Danışman ve Kurucu', en: 'Executive, Consultant & Founder' };
+// Özet sayılar. Değerler kaynak metinden gelir, yeni bilgi değildir.
+const SAYILAR = {
+  tr: ['4,2 milyon avro', '1,8 milyon avro', '120+', '%34'],
+  en: ['EUR 4.2 million', 'EUR 1.8 million', '120+', '34%'],
+};
+// Boşluk glifinin ilerlemesi yazı boyutunun bu oranından dar olamaz.
+// Ölçüm: harf çifti sıkıştırması açıkken 0,1875 em, kapalıyken 0,2675 em.
+const EN_DAR_BOSLUK = 0.22;
 
 let gecen = 0;
 let kalan = 0;
@@ -67,7 +77,6 @@ async function kaynakOku(dosya) {
   const satirlar = ham.split('\n').map((s) => s.trim());
   const gorevler = [];
   const parcalar = [];
-  let iletisimSatiriAtlandi = false;
   for (let i = 0; i < satirlar.length; i += 1) {
     const satir = satirlar[i];
     if (!satir) continue;
@@ -77,11 +86,6 @@ async function kaynakOku(dosya) {
       while (j < satirlar.length && !satirlar[j]) j += 1;
       const ust = satirlar[j].split(' | ').map(duzle);
       gorevler.push({ baslik, tarih: ust[0], ust });
-      continue;
-    }
-    // İletişim satırı sayfada sahibin kararıyla farklıdır. Ayrı denetlenir.
-    if (!iletisimSatiriAtlandi && satir.includes('merhaba@karacaismail.com')) {
-      iletisimSatiriAtlandi = true;
       continue;
     }
     const temiz = satir.replace(/^#+\s+/, '').replace(/^- /, '').replace(/\*\*/g, '');
@@ -161,24 +165,62 @@ function pdfIncele(tampon) {
     yaziTipiHaritasi.set(no, harita);
   }
 
-  let metin = '';
+  // Her glif metniyle, yazı boyutuyla ve bir sonraki glife kadar yatay ilerlemesiyle tutulur.
+  // Chromium her glifi ayrı yazar: "<kod> Tj", ardından "ilerleme 0 Td".
+  const glifler = [];
   for (const [, n] of nesneler) {
     if (!n.akis || !/\bTf\b/.test(n.akis)) continue;
     let harita = null;
-    const islem = /\/(F\d+)\s+[\d.]+\s+Tf|<([0-9A-Fa-f]+)>\s*Tj|\[((?:[^\]])*)\]\s*TJ/g;
+    let boyut = 0;
+    let onceki = null;
+    const islem = /\bBT\b|\/(F\d+)\s+([\d.]+)\s+Tf|(-?[\d.]+)\s+(-?[\d.]+)\s+Td|<([0-9A-Fa-f]+)>\s*Tj|\[((?:[^\]])*)\]\s*TJ/g;
     let m;
     const yaz = (onaltilik) => {
       if (!harita) return;
       const boy = harita.kodBoyu;
-      for (let i = 0; i + boy <= onaltilik.length; i += boy) metin += harita.get(parseInt(onaltilik.slice(i, i + boy), 16)) ?? '';
+      for (let i = 0; i + boy <= onaltilik.length; i += boy) {
+        onceki = { metin: harita.get(parseInt(onaltilik.slice(i, i + boy), 16)) ?? '', boyut, ilerleme: null };
+        glifler.push(onceki);
+      }
     };
     while ((m = islem.exec(n.akis))) {
-      if (m[1]) harita = yaziTipiHaritasi.get(adlar.get(m[1])) || null;
-      else if (m[2]) yaz(m[2]);
-      else if (m[3]) for (const p of m[3].matchAll(/<([0-9A-Fa-f]+)>/g)) yaz(p[1]);
+      if (m[0] === 'BT') onceki = null;
+      else if (m[1]) {
+        harita = yaziTipiHaritasi.get(adlar.get(m[1])) || null;
+        boyut = Number(m[2]);
+      } else if (m[3] !== undefined) {
+        if (onceki && Number(m[4]) === 0) onceki.ilerleme = Number(m[3]);
+        onceki = null;
+      } else if (m[5]) yaz(m[5]);
+      else if (m[6]) {
+        for (const p of m[6].matchAll(/<([0-9A-Fa-f]+)>/g)) yaz(p[1]);
+        onceki = null;
+      }
     }
   }
-  return { sayfa, gomuluYaziTipi, metin: metin.normalize('NFC') };
+  const metin = glifler.map((g) => g.metin).join('');
+  return { sayfa, gomuluYaziTipi, metin: metin.normalize('NFC'), glifler };
+}
+
+// Verilen ifadenin PDF'teki boşluk gliflerini ölçer. En dar boşluğun yazı boyutuna oranını döner.
+// İfade bulunamazsa ya da ilerleme okunamazsa null döner. O zaman denetim kalır, uydurma sonuç üretmez.
+function pdfBoslukOrani(p, ifade) {
+  let ham = '';
+  const bas = [];
+  for (let i = 0; i < p.glifler.length; i += 1) {
+    for (let k = 0; k < p.glifler[i].metin.length; k += 1) bas.push(i);
+    ham += p.glifler[i].metin;
+  }
+  const yer = ham.indexOf(ifade);
+  if (yer === -1) return null;
+  let enDar = Infinity;
+  for (let k = yer; k < yer + ifade.length; k += 1) {
+    if (ham[k] !== ' ') continue;
+    const g = p.glifler[bas[k]];
+    if (g.ilerleme === null || !g.boyut) return null;
+    enDar = Math.min(enDar, g.ilerleme / g.boyut);
+  }
+  return Number.isFinite(enDar) ? enDar : null;
 }
 
 async function sayfaDenetle(tarayiciAdi, tarayici, sunucu, dil, kaynak) {
@@ -243,11 +285,67 @@ async function sayfaDenetle(tarayiciAdi, tarayici, sunucu, dil, kaynak) {
   }
   denetle(`${on} konum yazılı`, metin.includes(dil.kod === 'tr' ? 'İstanbul, Türkiye' : 'Istanbul, Türkiye'));
 
+  // Bölüm gezinmesi. Bağlantılar sayfadaki başlıklara gider.
+  const gezinme = await sayfa.evaluate(() => {
+    const kap = document.querySelector('main nav');
+    const baglar = kap ? [...kap.querySelectorAll('a[href^="#"]')] : [];
+    return {
+      adli: !!kap && (kap.hasAttribute('aria-label') || !!document.getElementById(kap.getAttribute('aria-labelledby') || '')),
+      adet: baglar.length,
+      kirik: baglar.filter((a) => !document.querySelector(`main h2[id="${a.getAttribute('href').slice(1)}"]`)).map((a) => a.getAttribute('href')),
+    };
+  });
+  denetle(`${on} bölüm gezinmesi adlı bir nav öğesidir`, gezinme.adli);
+  denetle(`${on} bölüm gezinmesinde en az 5 bağlantı`, gezinme.adet >= 5, `${gezinme.adet}`);
+  denetle(`${on} bölüm bağlantıları başlıklara gider`, gezinme.adet > 0 && gezinme.kirik.length === 0, gezinme.kirik.join(' '));
+  // Gezinme, iletişim dışındaki bütün bölümleri gösterir. Okur hiçbir bölümü kaçırmaz.
+  const eksikBolum = await sayfa.evaluate(() => {
+    const hedefler = new Set([...document.querySelectorAll('main nav a[href^="#"]')].map((a) => a.getAttribute('href').slice(1)));
+    return [...document.querySelectorAll('main section > h2[id]')].map((h) => h.id).filter((k) => k !== 'iletisim' && !hedefler.has(k));
+  });
+  denetle(`${on} bölüm gezinmesi bütün bölümleri içerir`, eksikBolum.length === 0, eksikBolum.join(' '));
+  if (dil.kod === 'tr') denetle(`${on} güncelleme tarihi gün adıyla yazılı`, metin.includes('31 Aralık 2026 Perşembe günü'));
+  denetle(`${on} başa dönüş bağlantısı var`, await sayfa.evaluate(() => {
+    const b = document.querySelector('footer a[href^="#"]');
+    return !!b && !!document.getElementById(b.getAttribute('href').slice(1));
+  }));
+
+  // Özet sayılar. Dört değer ayrı ayrı taranır.
+  const sayilar = (await sayfa.locator('main .sayilar li').allTextContents()).map(duzle);
+  denetle(`${on} özet sayılar dört maddedir`, sayilar.length === 4, `${sayilar.length}`);
+  for (const d of SAYILAR[dil.kod]) denetle(`${on} özet sayı: ${d}`, sayilar.filter((m) => m.startsWith(d)).length === 1);
+
+  // Geniş ekran yerleşimi. Bölüm adı solda, içerik sağda. Tarih kurum satırında sağdadır.
+  const genis = await sayfa.evaluate(() => {
+    const k = (o) => o.getBoundingClientRect();
+    const bolumler = [...document.querySelectorAll('main section')];
+    const yanyana = bolumler.filter((b) => {
+      const h = b.querySelector('h2');
+      return h && h.nextElementSibling && k(h).right <= k(h.nextElementSibling).left + 0.5;
+    }).length;
+    const gorevler = [...document.querySelectorAll('.gorev')];
+    const tarihSagda = gorevler.filter((g) => {
+      const h = g.querySelector('h3');
+      const t = g.querySelector('.tarih');
+      return h && t && k(t).top < k(h).bottom && k(t).right > k(h).left + k(h).width / 2 && Math.abs(k(t).right - k(g).right) < 1;
+    }).length;
+    const ikiSatir = [...document.querySelectorAll('.iletisim a')].filter((a) => k(a).height > 50).map((a) => a.textContent.trim());
+    const gruplar = [...document.querySelectorAll('.iletisim dl')].map((d) => Math.round(k(d).top));
+    return { bolum: bolumler.length, yanyana, gorev: gorevler.length, tarihSagda, ikiSatir, gruplar };
+  });
+  denetle(`${on} 1366 px bölüm adı içeriğin solunda`, genis.bolum >= 8 && genis.yanyana === genis.bolum, `${genis.yanyana}/${genis.bolum}`);
+  denetle(`${on} 1366 px tarih kurum satırında sağda`, genis.gorev >= 8 && genis.tarihSagda === genis.gorev, `${genis.tarihSagda}/${genis.gorev}`);
+  denetle(`${on} 1366 px iletişim iki grup yan yana`, genis.gruplar.length === 2 && genis.gruplar[0] === genis.gruplar[1], genis.gruplar.join(' '));
+  denetle(`${on} 1366 px iletişim bağlantıları tek satır`, genis.ikiSatir.length === 0, genis.ikiSatir.join(', '));
+
   // Eski içerik ve yasak ifadeler.
   for (const iz of ESKI_IZLER) denetle(`${on} eski iz yok: ${iz}`, !html.includes(iz));
   for (const y of YASAK_IFADELER) denetle(`${on} yasak ifade yok: ${y}`, !html.toLowerCase().includes(y.toLowerCase()));
   denetle(`${on} emoji yok`, !/\p{Extended_Pictographic}/u.test(html.replace(/[©®™]/g, '')));
-  denetle(`${on} img, select ve dış betik yok`, (await sayfa.locator('img, select, script[src], iframe').count()) === 0);
+  denetle(`${on} img, select ve iframe yok`, (await sayfa.locator('img, select, iframe').count()) === 0);
+  // Betik dosyası yalnız depodaki cv.js olabilir. Dış betik yoktur.
+  const betikler = await sayfa.evaluate(() => [...document.scripts].filter((b) => b.src).map((b) => b.src));
+  denetle(`${on} betik dosyası yalnız depodaki cv.js`, betikler.length === 1 && betikler[0] === `${sunucu.url}cv.js`, betikler.join(' '));
   denetle(`${on} Turksab unvanı kısaltmasız`, anaMetin.includes('Chief Philosophy Officer') && !/\bCPO\b/.test(anaMetin));
 
   // Kaynak özgeçmişle birebir içerik.
@@ -343,6 +441,12 @@ async function sayfaDenetle(tarayiciAdi, tarayici, sunucu, dil, kaynak) {
       denetle(`${on} PDF metni seçilebilir, ad boşluğuyla geçer`, p.metin.includes('İsmail Karaca'), `çözülen metin ${s.length} karakter`);
       denetle(`${on} PDF içinde telefon ve e-posta`, s.includes(sikistir(TELEFON)) && s.includes(EPOSTA));
       denetle(`${on} PDF içinde düğme metni yok`, !s.includes(sikistir(dil.pdfMetni)));
+      // Unvan satırı boşluklarıyla aranır. Glif akışı boşluğu her durumda taşır.
+      // Asıl hatayı boşluğun genişliği gösterir. Dar boşlukta metin okuyucular sözcükleri birleştirir.
+      denetle(`${on} PDF metninde unvan satırı boşluklarıyla geçer`, p.metin.includes(UNVAN[dil.kod]));
+      const oran = pdfBoslukOrani(p, UNVAN[dil.kod]);
+      denetle(`${on} PDF unvan satırında sözcük boşluğu dar değil`, oran !== null && oran >= EN_DAR_BOSLUK, `en dar boşluk ${oran === null ? 'ölçülemedi' : oran.toFixed(4)} em`);
+      for (const d of SAYILAR[dil.kod]) denetle(`${on} PDF özet sayı: ${d}`, s.includes(sikistir(d)));
       const son = kaynak.gorevler.at(-1);
       denetle(`${on} PDF son görevi içerir`, son.baslik.every((b) => s.includes(sikistir(b))));
       if (!sayfaDenetle.pdfBilgi) sayfaDenetle.pdfBilgi = {};
@@ -395,10 +499,19 @@ async function sayfaDenetle(tarayiciAdi, tarayici, sunucu, dil, kaynak) {
       dilGizli: gizli('a[hreflang]'),
       atlaGizli: gizli('a[href^="#"]'),
       telefonGorunur: !!document.querySelector('a[href^="tel:"]').getClientRects().length,
+      unvanSikistirma: getComputedStyle(document.querySelector('.unvan')).fontKerning,
+      unvanSozcuk: parseFloat(getComputedStyle(document.querySelector('.unvan')).wordSpacing),
+      gezinmeGizli: gizli('main nav'),
+      kopyaGizli: gizli('button'),
+      bolunmez: [...document.querySelectorAll('.bolunmez')].every((o) => getComputedStyle(o).whiteSpace === 'nowrap'),
     };
   });
   denetle(`${on} baskıda düğme ve dil bağlantısı gizli`, baski.dugmeGizli && baski.dilGizli && baski.atlaGizli);
   denetle(`${on} baskıda iletişim görünür`, baski.telefonGorunur);
+  denetle(`${on} baskıda gezinme ve kopyalama düğmesi gizli`, baski.gezinmeGizli && baski.kopyaGizli);
+  denetle(`${on} baskıda bölünmez terim satır sonunda bölünmez`, baski.bolunmez);
+  // Harf çifti sıkıştırması PDF metin katmanında unvan satırının sözcük boşluğunu yutar.
+  denetle(`${on} baskıda unvan satırı sözcük boşluğunu korur`, baski.unvanSikistirma === 'none' && baski.unvanSozcuk > 0, `${baski.unvanSikistirma} ${baski.unvanSozcuk}`);
   await sayfa.emulateMedia({ media: 'screen' });
   await baglam.close();
 
@@ -423,6 +536,16 @@ async function sayfaDenetle(tarayiciAdi, tarayici, sunucu, dil, kaynak) {
       });
       denetle(`${on} 320 px hiçbir öğe sağdan taşmıyor`, dar.tasan.length === 0, dar.tasan.slice(0, 4).join(','));
       denetle(`${on} 320 px dokunma alanı en az 44 px`, dar.kucuk === 0);
+      const altAlta = await s.evaluate(() => {
+        const k = (o) => o.getBoundingClientRect();
+        const g = document.querySelector('.gorev');
+        const h2 = document.querySelector('main section h2');
+        return {
+          tarih: k(g.querySelector('.tarih')).top >= k(g.querySelector('h3')).bottom - 0.5,
+          baslik: k(h2).bottom <= k(h2.nextElementSibling).top + 0.5,
+        };
+      });
+      denetle(`${on} 320 px tarih kurumun altında, bölüm adı içeriğin üstünde`, altAlta.tarih && altAlta.baslik, JSON.stringify(altAlta));
       await s.addStyleTag({ content: 'html{font-size:200% !important}' });
       const o2 = await s.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth, b: parseFloat(getComputedStyle(document.body).fontSize) }));
       denetle(`${on} 320 px + %200 yazı gerçekten büyüdü`, o2.b >= 32, `${o2.b}`);
@@ -496,7 +619,71 @@ async function sayfaDenetle(tarayiciAdi, tarayici, sunucu, dil, kaynak) {
   });
   denetle(`${on} fare klavye modunu kapatır`, !tik.mod);
   denetle(`${on} fareyle tıklayınca gösterge yok`, tik.kalinlik !== '3px' && tik.outline === 'none' && tik.golge === 'none', JSON.stringify(tik));
+
+  // Kopyalama düğmesi. Klavye modunda koddan taşınan odak göstergeyi korur.
+  await os.keyboard.press(sekme);
+  const kopyaOdak = await os.evaluate(() => {
+    const d = document.querySelector('button[data-kopya]');
+    if (!d) return null;
+    d.focus();
+    const s = getComputedStyle(d);
+    const y = getComputedStyle(d.querySelector('.kopya-ad'));
+    return { mod: document.documentElement.hasAttribute('data-klavye'), outline: s.outlineStyle, golge: s.boxShadow, cizgi: y.textDecorationLine, kalinlik: y.textDecorationThickness };
+  });
+  denetle(`${on} kopyalama düğmesi odakta halkasız, 3 px alt çizgili`, !!kopyaOdak && kopyaOdak.mod && kopyaOdak.outline === 'none' && kopyaOdak.golge === 'none' && kopyaOdak.cizgi.includes('underline') && kopyaOdak.kalinlik === '3px', JSON.stringify(kopyaOdak));
   await ob.close();
+
+  // E-posta adresini kopyalama. Pano izni yalnız Chromium'da verilebilir.
+  const kb = await tarayici.newContext({ viewport: { width: 390, height: 800 }, ...(tarayiciAdi === 'chromium' ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}) });
+  const ks = await kb.newPage();
+  await ks.goto(adres, { waitUntil: 'load' });
+  const kopya = ks.locator('button[data-kopya]');
+  denetle(`${on} kopyalama düğmesi görünür ve adlı`, (await kopya.count()) === 1 && (await kopya.isVisible()) && ((await kopya.getAttribute('aria-label')) || '').length > 5);
+  if ((await kopya.count()) === 1 && (await kopya.isVisible())) {
+    const once = await kopya.boundingBox();
+    denetle(`${on} kopyalama düğmesi dokunma alanı en az 44 px`, !!once && once.height >= 44, `${once && once.height}`);
+    denetle(`${on} kopyalama öncesi durum bölgesi boş`, duzle(await ks.locator('[role="status"]').first().textContent()) === '');
+    await kopya.click();
+    // Durum iletisi bir sonraki karede yazılır. Denetim iletiyi bekler.
+    await ks.waitForFunction(() => document.querySelector('button[data-kopya]').hasAttribute('data-durum') && document.querySelector('[role="status"]').textContent.trim() !== '', null, { timeout: 5000 }).catch(() => {});
+    const durum = await kopya.getAttribute('data-durum');
+    const ileti = duzle(await ks.locator('[role="status"]').first().textContent());
+    denetle(`${on} kopyalama sonucu bildirilir`, (durum === 'tamam' || durum === 'hata') && ileti.length > 5, `${durum} "${ileti}"`);
+    const sonra = await kopya.boundingBox();
+    denetle(`${on} kopyalama düğmesinin kutusu oynamaz`, !!sonra && Math.abs(sonra.width - once.width) < 0.5 && Math.abs(sonra.height - once.height) < 0.5 && Math.abs(sonra.x - once.x) < 0.5);
+    if (tarayiciAdi === 'chromium') {
+      denetle(`${on} kopyalama başarılı`, durum === 'tamam', `${durum}`);
+      denetle(`${on} panoda e-posta adresi var`, (await ks.evaluate(() => navigator.clipboard.readText())) === EPOSTA);
+    } else {
+      atlananlar.push(`${on} pano içeriği okunmadı. Pano izni yalnız Chromium'da verilebiliyor.`);
+    }
+  }
+  await kb.close();
+
+  // Kopyalama başarısız olursa gören kullanıcı da ne yapacağını okur.
+  const hb = await tarayici.newContext({ viewport: { width: 320, height: 800 } });
+  await hb.addInitScript(() => {
+    const sahte = { writeText: () => Promise.reject(new Error('izin yok')) };
+    Object.defineProperty(Navigator.prototype, 'clipboard', { configurable: true, get: () => sahte });
+  });
+  const hs = await hb.newPage();
+  await hs.goto(adres, { waitUntil: 'load' });
+  const hk = hs.locator('button[data-kopya]');
+  if ((await hk.count()) === 1 && (await hk.isVisible())) {
+    await hk.click();
+    await hs.waitForFunction(() => document.querySelector('[role="status"]').textContent.trim() !== '', null, { timeout: 5000 }).catch(() => {});
+    const hata = await hs.evaluate(() => {
+      const d = document.querySelector('[role="status"]');
+      const k = d.getBoundingClientRect();
+      const s = getComputedStyle(d);
+      return { durum: document.querySelector('button[data-kopya]').getAttribute('data-durum'), metin: d.textContent.trim(), en: k.width, boy: k.height, yazi: parseFloat(s.fontSize), kirpma: s.clipPath, sw: document.documentElement.scrollWidth, iw: window.innerWidth };
+    });
+    denetle(`${on} kopyalama hatası görünür metinle açıklanır`, hata.durum === 'hata' && hata.metin.length > 20 && hata.en > 100 && hata.boy >= 14 && hata.kirpma === 'none' && hata.yazi >= 14, JSON.stringify(hata));
+    denetle(`${on} kopyalama hatasında 320 px yatay taşma yok`, hata.sw <= hata.iw, `${hata.sw} > ${hata.iw}`);
+  } else {
+    denetle(`${on} kopyalama hatası sınanabildi`, false, 'düğme görünmedi');
+  }
+  await hb.close();
 
   // 4. Zorlanmış renkler. Yalnız destekleyen tarayıcıda denenir.
   try {
@@ -528,6 +715,8 @@ async function sayfaDenetle(tarayiciAdi, tarayici, sunucu, dil, kaynak) {
   denetle(`${on} JS kapalı: telefon görünür`, await js.locator('a[href^="tel:"]').first().isVisible());
   denetle(`${on} JS kapalı: son görev görünür`, await js.locator('main h3').last().isVisible());
   denetle(`${on} JS kapalı: PDF bağlantısı görünür`, await js.locator('a[download]').first().isVisible());
+  denetle(`${on} JS kapalı: çalışmayan kopyalama düğmesi görünmez`, !(await js.locator('button').first().isVisible().catch(() => false)));
+  denetle(`${on} JS kapalı: bölüm gezinmesi görünür`, await js.locator('main nav a').first().isVisible().catch(() => false));
   await js.keyboard.press(sekme);
   const jsOdak = await js.locator('a').first().evaluate((a) => {
     const s = getComputedStyle(a);
@@ -544,7 +733,7 @@ async function calistir() {
   for (const dil of DILLER) kaynaklar[dil.kod] = await kaynakOku(dil.kaynak);
 
   // Depo düzeyi denetimler.
-  for (const d of ['fonts/outfit-latin-wght-normal.woff2', 'fonts/outfit-latin-ext-wght-normal.woff2', 'fonts/LICENSE', 'scripts/pdf-uret.mjs', 'en/index.html']) {
+  for (const d of ['fonts/outfit-latin-wght-normal.woff2', 'fonts/outfit-latin-ext-wght-normal.woff2', 'fonts/LICENSE', 'scripts/pdf-uret.mjs', 'en/index.html', 'cv.js']) {
     denetle(`[depo] ${d} var`, existsSync(path.join(DEPO, d)));
   }
   const cssYolu = path.join(DEPO, 'styles.css');
@@ -559,6 +748,8 @@ async function calistir() {
     denetle('[css] @media print ve A4', /@media print/.test(yorumsuz) && /@page\s*{[^}]*A4/.test(yorumsuz));
     denetle('[css] forced-colors istisnası', /forced-colors:\s*active/.test(yorumsuz) && /outline:\s*2px solid CanvasText/.test(yorumsuz));
     denetle('[css] prefers-reduced-motion', /prefers-reduced-motion:\s*reduce/.test(yorumsuz));
+    denetle('[css] renk geçişi yalnız odak çizgisinde', (yorumsuz.match(/gradient\(/g) || []).length <= 1);
+    denetle('[css] baskıda bölünmez kuralı', /\.bolunmez\s*{[^}]*white-space:\s*nowrap/.test(yorumsuz));
     denetle('[css] odakta halka yok', !/focus[^{]*{[^}]*(outline:\s*(?!none)[^;]*solid|box-shadow:\s*0 0 0)/.test(yorumsuz.replace(/@media \(forced-colors: active\)\s*{[\s\S]*?}\s*}/g, '')));
     denetle('[css] ilk sütunu bölen kural yok', !/word-break:\s*break-all/.test(yorumsuz));
   }
