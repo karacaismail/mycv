@@ -681,6 +681,14 @@ async function sayfaDenetle(tarayiciAdi, tarayici, sunucu, dil, kaynak) {
     });
     denetle(`${on} kopyalama hatası görünür metinle açıklanır`, hata.durum === 'hata' && hata.metin.length > 20 && hata.en > 100 && hata.boy >= 14 && hata.kirpma === 'none' && hata.yazi >= 14, JSON.stringify(hata));
     denetle(`${on} kopyalama hatasında 320 px yatay taşma yok`, hata.sw <= hata.iw, `${hata.sw} > ${hata.iw}`);
+    // Durum yazısı görünürken de görünen yazı erişilebilir adın içinde geçer (WCAG 2.5.3).
+    const adOlc = async (s) => s.evaluate(() => {
+      const d = document.querySelector('button[data-kopya]');
+      const g = [...d.querySelectorAll('.kopya-yuz > span')].filter((e) => getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).opacity !== '0' && e.getClientRects().length).map((e) => e.textContent.trim());
+      return { gorunen: g, ad: d.getAttribute('aria-label') || '', durum: d.getAttribute('data-durum') };
+    });
+    const hataAd = await adOlc(hs);
+    denetle(`${on} hata yazısı görünürken düğme adı o yazıyı içerir`, hataAd.durum === 'hata' && hataAd.gorunen.length === 1 && hataAd.ad.includes(hataAd.gorunen[0]), JSON.stringify(hataAd));
     // Hata açıklaması kendiliğinden kaybolmaz. Yavaş okuyan kişi de bitirir.
     const ilkUst = await hs.evaluate(() => document.querySelector('main nav').getBoundingClientRect().top + window.scrollY);
     await hs.waitForTimeout(6000);
@@ -696,6 +704,8 @@ async function sayfaDenetle(tarayiciAdi, tarayici, sunucu, dil, kaynak) {
     await hk.click();
     await hs.waitForFunction(() => document.querySelector('button[data-kopya]').getAttribute('data-durum') === 'tamam', null, { timeout: 5000 }).catch(() => {});
     const tekrar = await hs.evaluate(() => { const d = document.querySelector('[role="status"]'); return { durum: document.querySelector('button[data-kopya]').getAttribute('data-durum'), boy: d.getBoundingClientRect().height, sinif: d.className }; });
+    const tamamAd = await adOlc(hs);
+    denetle(`${on} başarı yazısı görünürken düğme adı o yazıyı içerir`, tamamAd.durum === 'tamam' && tamamAd.gorunen.length === 1 && tamamAd.ad.includes(tamamAd.gorunen[0]), JSON.stringify(tamamAd));
     denetle(`${on} başarılı yeni deneme hata açıklamasını kaldırır`, tekrar.durum === 'tamam' && tekrar.boy <= 1 && tekrar.sinif.includes('gizli'), JSON.stringify(tekrar));
     denetle(`${on} hata açıklaması altındaki içeriği ikinci kez kaydırmaz`, Math.abs(kalici.ust - ilkUst) < 0.5, `${ilkUst} ${kalici.ust}`);
   } else {
