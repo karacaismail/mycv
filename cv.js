@@ -20,8 +20,10 @@
       durum.textContent = dugme.getAttribute('data-ileti-' + sonuc) || '';
     });
     clearTimeout(sayac);
+    /* Düğme eski yazısına döner. Hata açıklaması yeni denemeye kadar ekranda kalır. */
     sayac = setTimeout(function () {
       dugme.removeAttribute('data-durum');
+      if (sonuc === 'hata') return;
       durum.textContent = '';
       durum.classList.add('gizli');
     }, GORUNME_SURESI);

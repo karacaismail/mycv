@@ -663,7 +663,8 @@ async function sayfaDenetle(tarayiciAdi, tarayici, sunucu, dil, kaynak) {
   // Kopyalama başarısız olursa gören kullanıcı da ne yapacağını okur.
   const hb = await tarayici.newContext({ viewport: { width: 320, height: 800 } });
   await hb.addInitScript(() => {
-    const sahte = { writeText: () => Promise.reject(new Error('izin yok')) };
+    let sayi = 0;
+    const sahte = { writeText: () => (sayi++ === 0 ? Promise.reject(new Error('izin yok')) : Promise.resolve()) };
     Object.defineProperty(Navigator.prototype, 'clipboard', { configurable: true, get: () => sahte });
   });
   const hs = await hb.newPage();
@@ -680,6 +681,23 @@ async function sayfaDenetle(tarayiciAdi, tarayici, sunucu, dil, kaynak) {
     });
     denetle(`${on} kopyalama hatası görünür metinle açıklanır`, hata.durum === 'hata' && hata.metin.length > 20 && hata.en > 100 && hata.boy >= 14 && hata.kirpma === 'none' && hata.yazi >= 14, JSON.stringify(hata));
     denetle(`${on} kopyalama hatasında 320 px yatay taşma yok`, hata.sw <= hata.iw, `${hata.sw} > ${hata.iw}`);
+    // Hata açıklaması kendiliğinden kaybolmaz. Yavaş okuyan kişi de bitirir.
+    const ilkUst = await hs.evaluate(() => document.querySelector('main nav').getBoundingClientRect().top + window.scrollY);
+    await hs.waitForTimeout(6000);
+    const kalici = await hs.evaluate(() => {
+      const d = document.querySelector('[role="status"]');
+      const g = [...document.querySelectorAll('button[data-kopya] .kopya-yuz > span')].filter((s) => getComputedStyle(s).visibility !== 'hidden' && getComputedStyle(s).opacity !== '0' && s.getClientRects().length).map((s) => s.textContent.trim());
+      return { gorunen: g, ad: document.querySelector('button[data-kopya]').getAttribute('aria-label'), durum: document.querySelector('button[data-kopya]').getAttribute('data-durum'), metin: d.textContent.trim(), boy: d.getBoundingClientRect().height, ust: document.querySelector('main nav').getBoundingClientRect().top + window.scrollY };
+    });
+    denetle(`${on} kopyalama hatası açıklaması 6 saniye sonra da görünür`, kalici.metin.length > 20 && kalici.boy >= 14, JSON.stringify(kalici));
+    // Düğme eski yazısına döner. Görünen yazı erişilebilir adın içinde geçer.
+    denetle(`${on} hata sonrası düğme yeniden deneme yazısına döner`, kalici.durum === null && kalici.gorunen.length === 1 && kalici.ad.toLocaleLowerCase(dil.kod).includes(kalici.gorunen[0].toLocaleLowerCase(dil.kod)), JSON.stringify(kalici));
+    // Yeni deneme başarılı olunca hata açıklaması kalkar.
+    await hk.click();
+    await hs.waitForFunction(() => document.querySelector('button[data-kopya]').getAttribute('data-durum') === 'tamam', null, { timeout: 5000 }).catch(() => {});
+    const tekrar = await hs.evaluate(() => { const d = document.querySelector('[role="status"]'); return { durum: document.querySelector('button[data-kopya]').getAttribute('data-durum'), boy: d.getBoundingClientRect().height, sinif: d.className }; });
+    denetle(`${on} başarılı yeni deneme hata açıklamasını kaldırır`, tekrar.durum === 'tamam' && tekrar.boy <= 1 && tekrar.sinif.includes('gizli'), JSON.stringify(tekrar));
+    denetle(`${on} hata açıklaması altındaki içeriği ikinci kez kaydırmaz`, Math.abs(kalici.ust - ilkUst) < 0.5, `${ilkUst} ${kalici.ust}`);
   } else {
     denetle(`${on} kopyalama hatası sınanabildi`, false, 'düğme görünmedi');
   }
