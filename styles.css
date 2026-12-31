@@ -1,0 +1,548 @@
+/* İsmail Karaca özgeçmiş sayfası. Tek stil dosyası. Derleme adımı yoktur. */
+
+/* Outfit, değişken ağırlık. Dosyalar depodadır. Lisans: fonts/LICENSE (OFL 1.1). */
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("fonts/outfit-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("fonts/outfit-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- Tokenlar ---------- */
+:root {
+  /* Renk */
+  --renk-kagit: #f8f5ee;
+  --renk-murekkep: #16223f;
+  --renk-ikincil: #4a546b;
+  --renk-vurgu: #9c4319;
+  --renk-cizgi: #d8d2c3;
+  --renk-baglanti: var(--renk-murekkep);
+  --renk-baglanti-cizgi: var(--renk-vurgu);
+  --renk-baglanti-ustunde: var(--renk-vurgu);
+  --renk-baglanti-basili: #6f2d0e;
+  --renk-odak: var(--renk-vurgu);
+  --renk-dugme-zemin: var(--renk-murekkep);
+  --renk-dugme-zemin-ustunde: #26375f;
+  --renk-dugme-zemin-basili: #0d152b;
+  --renk-dugme-yazi: var(--renk-kagit);
+  --renk-dugme-odak: #ffc9a3;
+
+  /* Yazı */
+  --yazi-aile: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --yazi-kucuk: 0.9375rem;
+  --yazi-govde: 1.0625rem;
+  --yazi-unvan: 1.25rem;
+  --yazi-gorev: 1.25rem;
+  --yazi-bolum: 1.625rem;
+  --yazi-ad: clamp(2.75rem, 1.9rem + 4.2vw, 4.5rem);
+  --agirlik-normal: 400;
+  --agirlik-orta: 500;
+  --agirlik-kalin: 600;
+  --satir-govde: 1.6;
+  --satir-baslik: 1.15;
+  --harf-ad: -0.02em;
+  --harf-baski: 0;
+  --satir-ad: 1.05;
+  --satir-unvan: 1.35;
+  --satir-gorev: 1.3;
+
+  /* Boşluk */
+  --bosluk-liste-girinti: 1.15em;
+  --bosluk-baski-iletisim: 14pt;
+  --bosluk-baski-etiket: 4pt;
+  --olcu-deger-taban: 10rem;
+  --sure-azaltilmis: 0.01ms;
+  --bosluk-1: 0.25rem;
+  --bosluk-2: 0.5rem;
+  --bosluk-3: 0.75rem;
+  --bosluk-4: 1rem;
+  --bosluk-5: 1.5rem;
+  --bosluk-6: 2rem;
+  --bosluk-7: 3rem;
+  --bosluk-8: 4.5rem;
+  --bosluk-kenar: min(1.5rem, 5vw);
+  --bosluk-bolum: clamp(2.5rem, 1.75rem + 3vw, 4.5rem);
+  --olcu-sutun: 44rem;
+  --olcu-hedef: 2.75rem;
+  --olcu-etiket: 5.75rem;
+
+  /* Köşe, kenarlık, odak */
+  --kose-dugme: 0.375rem;
+  --kenar-ince: 1px;
+  --cizgi-baglanti: 1px;
+  --cizgi-ustunde: 2px;
+  --cizgi-odak: 3px;
+  --cizgi-aralik: 0.3em;
+
+  /* Hareket */
+  --sure-kisa: 160ms;
+  --gecikme: 0ms;
+  --egri: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- Temel ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--renk-kagit);
+  color: var(--renk-murekkep);
+  font-family: var(--yazi-aile);
+  font-size: var(--yazi-govde);
+  font-weight: var(--agirlik-normal);
+  line-height: var(--satir-govde);
+  overflow-wrap: break-word;
+  font-variant-numeric: lining-nums;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+}
+
+strong,
+dt {
+  font-weight: var(--agirlik-kalin);
+}
+
+.sarmal {
+  width: 100%;
+  max-width: calc(var(--olcu-sutun) + 2 * var(--bosluk-kenar));
+  margin-inline: auto;
+  padding-inline: var(--bosluk-kenar);
+}
+
+.gizli {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Bağlantı ve odak ---------- */
+a {
+  color: var(--renk-baglanti);
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--cizgi-baglanti);
+  text-decoration-color: var(--renk-baglanti-cizgi);
+  text-underline-offset: var(--cizgi-aralik);
+  transition-property: color, background-color;
+  transition-duration: var(--sure-kisa);
+  transition-timing-function: var(--egri);
+  transition-delay: var(--gecikme);
+}
+
+a:hover {
+  color: var(--renk-baglanti-ustunde);
+  text-decoration-thickness: var(--cizgi-ustunde);
+}
+
+a:active {
+  color: var(--renk-baglanti-basili);
+}
+
+/* Odak göstergesi çevreyi sarmaz. Metnin altına kalın çizgi çizer.
+   Klavye modu Tab ile açılır. Betik çalışmıyorsa :focus-visible tek başına yeter. */
+a:focus-visible,
+main:focus-visible {
+  outline: none;
+}
+
+[data-klavye] a:focus-visible,
+html:not([data-js]) a:focus-visible {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--cizgi-odak);
+  text-decoration-color: var(--renk-odak);
+  text-underline-offset: var(--cizgi-aralik);
+}
+
+/* Atlama bağlantısından gelen odak. Yalnız üst kenara düz çizgi. Yerleşim kaymaz. */
+[data-klavye] main:focus-visible,
+html:not([data-js]) main:focus-visible {
+  background-image: linear-gradient(var(--renk-odak), var(--renk-odak));
+  background-repeat: no-repeat;
+  background-size: 100% var(--cizgi-odak);
+}
+
+@media (forced-colors: active) {
+  [data-klavye] a:focus-visible,
+  html:not([data-js]) a:focus-visible,
+  [data-klavye] main:focus-visible,
+  html:not([data-js]) main:focus-visible {
+    outline: 2px solid CanvasText;
+  }
+}
+
+/* ---------- Üst şerit ---------- */
+.atla {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--olcu-hedef);
+  padding-inline: var(--bosluk-4);
+  background: var(--renk-kagit);
+  font-weight: var(--agirlik-orta);
+}
+
+.atla:not(:focus) {
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ust {
+  padding-block: var(--bosluk-3);
+}
+
+.ust .sarmal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--bosluk-2) var(--bosluk-5);
+}
+
+.dil,
+.dugme {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--olcu-hedef);
+  font-weight: var(--agirlik-orta);
+}
+
+.dugme {
+  padding-inline: var(--bosluk-5);
+  border-radius: var(--kose-dugme);
+  background-color: var(--renk-dugme-zemin);
+  color: var(--renk-dugme-yazi);
+  text-decoration-line: none;
+}
+
+.dugme:hover {
+  background-color: var(--renk-dugme-zemin-ustunde);
+  color: var(--renk-dugme-yazi);
+}
+
+.dugme:active {
+  background-color: var(--renk-dugme-zemin-basili);
+  color: var(--renk-dugme-yazi);
+}
+
+[data-klavye] .dugme:focus-visible,
+html:not([data-js]) .dugme:focus-visible {
+  text-decoration-color: var(--renk-dugme-odak);
+}
+
+/* ---------- Kimlik ve iletişim ---------- */
+.kimlik {
+  padding-block: var(--bosluk-6) var(--bosluk-bolum);
+}
+
+h1 {
+  font-size: var(--yazi-ad);
+  font-weight: var(--agirlik-kalin);
+  line-height: var(--satir-ad);
+  letter-spacing: var(--harf-ad);
+}
+
+.unvan {
+  margin-top: var(--bosluk-4);
+  font-size: var(--yazi-unvan);
+  line-height: var(--satir-unvan);
+}
+
+.unvan span {
+  display: block;
+}
+
+.unvan-rol {
+  font-weight: var(--agirlik-kalin);
+}
+
+.unvan-alan,
+.konum {
+  color: var(--renk-ikincil);
+}
+
+.konum {
+  margin-top: var(--bosluk-2);
+}
+
+.iletisim {
+  margin-top: var(--bosluk-5);
+  display: grid;
+  row-gap: var(--bosluk-2);
+}
+
+.iletisim div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--bosluk-3);
+  break-inside: avoid;
+}
+
+.iletisim dt {
+  flex: 0 0 var(--olcu-etiket);
+  color: var(--renk-ikincil);
+  font-size: var(--yazi-kucuk);
+  font-weight: var(--agirlik-normal);
+}
+
+.iletisim dd {
+  flex: 1 1 var(--olcu-deger-taban);
+  min-width: 0;
+}
+
+.iletisim a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--olcu-hedef);
+  max-width: 100%;
+  font-weight: var(--agirlik-orta);
+}
+
+/* ---------- Bölümler ---------- */
+.bolum {
+  padding-block: var(--bosluk-6) var(--bosluk-bolum);
+  border-top: var(--kenar-ince) solid var(--renk-cizgi);
+}
+
+.bolum:last-of-type {
+  padding-bottom: var(--bosluk-7);
+}
+
+h2 {
+  margin-bottom: var(--bosluk-5);
+  font-size: var(--yazi-bolum);
+  font-weight: var(--agirlik-kalin);
+  line-height: var(--satir-baslik);
+}
+
+.gorev + .gorev {
+  margin-top: var(--bosluk-7);
+}
+
+h3 {
+  font-size: var(--yazi-gorev);
+  font-weight: var(--agirlik-kalin);
+  line-height: var(--satir-gorev);
+}
+
+h3 .rol {
+  display: block;
+  color: var(--renk-vurgu);
+  font-size: var(--yazi-govde);
+  font-weight: var(--agirlik-orta);
+}
+
+.ust-bilgi {
+  margin-top: var(--bosluk-1);
+  color: var(--renk-ikincil);
+}
+
+/* Ayraç metnin içindedir. Kopyalanan metinde ve PDF'te de parçaları ayırır. */
+.ust-bilgi .ayrac {
+  margin-inline: var(--bosluk-2);
+  color: var(--renk-ikincil);
+}
+
+.ust-bilgi .tarih {
+  color: var(--renk-murekkep);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.liste {
+  margin-top: var(--bosluk-3);
+  padding-left: var(--bosluk-liste-girinti);
+}
+
+.liste li + li {
+  margin-top: var(--bosluk-2);
+}
+
+.liste li::marker {
+  color: var(--renk-ikincil);
+}
+
+.giris + .liste {
+  margin-top: var(--bosluk-3);
+}
+
+.tanim div + div {
+  margin-top: var(--bosluk-3);
+}
+
+.tanim dt,
+.tanim dd {
+  display: inline;
+}
+
+.alt {
+  padding-block: var(--bosluk-5) var(--bosluk-7);
+  border-top: var(--kenar-ince) solid var(--renk-cizgi);
+  color: var(--renk-ikincil);
+  font-size: var(--yazi-kucuk);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a {
+    transition-duration: var(--sure-azaltilmis);
+  }
+}
+
+/* ---------- Baskı ve PDF: A4, tek sütun, en çok 2 sayfa ---------- */
+/* @page kuralı CSS değişkeni okumaz. Kenar boşluğu bu yüzden burada sabit yazılıdır. */
+@page {
+  size: A4;
+  margin: 12mm 15mm;
+}
+
+@media print {
+  :root {
+    --renk-kagit: #fff;
+    --renk-murekkep: #111a30;
+    --renk-ikincil: #3d4659;
+    --renk-vurgu: #8a3912;
+    --renk-cizgi: #c9c9c9;
+    --yazi-kucuk: 10.5pt;
+    --yazi-govde: 10.5pt;
+    --yazi-unvan: 12pt;
+    --yazi-gorev: 11.5pt;
+    --yazi-bolum: 13pt;
+    --yazi-ad: 24pt;
+    --satir-govde: 1.28;
+    --bosluk-1: 0.5pt;
+    --bosluk-2: 1.5pt;
+    --bosluk-3: 3pt;
+    --bosluk-4: 4pt;
+    --bosluk-5: 4pt;
+    --bosluk-6: 5pt;
+    --bosluk-7: 7.5pt;
+    --bosluk-kenar: 0pt;
+    --bosluk-bolum: 7pt;
+    --olcu-sutun: 100%;
+    --olcu-hedef: 0pt;
+    --olcu-etiket: auto;
+  }
+
+  .ust,
+  .atla {
+    display: none;
+  }
+
+  body {
+    background: none;
+  }
+
+  .sarmal {
+    max-width: none;
+  }
+
+  a {
+    text-decoration-line: none;
+  }
+
+  .kimlik {
+    padding-top: 0;
+  }
+
+  .unvan span {
+    display: inline;
+  }
+
+  .unvan-rol::after {
+    content: " |";
+  }
+
+  /* Sıkı harf aralığı PDF metin katmanında sözcük boşluğunu yutar. Baskıda kapalıdır. */
+  h1 {
+    letter-spacing: var(--harf-baski);
+  }
+
+  /* Baskıda kurum ve görev tek satırdadır. Gizli virgül görünür olur. */
+  h3 .rol {
+    display: inline;
+  }
+
+  h3 .gizli {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .iletisim {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--bosluk-baski-iletisim);
+  }
+
+  .iletisim div {
+    flex-wrap: nowrap;
+    column-gap: var(--bosluk-baski-etiket);
+  }
+
+  .iletisim dd {
+    flex: 0 1 auto;
+  }
+
+  h2,
+  h3,
+  .ust-bilgi,
+  .giris {
+    break-after: avoid;
+  }
+
+  .liste li,
+  .tanim div,
+  .bolum-kisa {
+    break-inside: avoid;
+  }
+
+  .bolum:last-of-type {
+    padding-bottom: var(--bosluk-6);
+  }
+
+  .alt {
+    padding-block: var(--bosluk-5) 0;
+  }
+}
